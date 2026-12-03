@@ -2,7 +2,7 @@
   {
     "class": "Adverse Events",
     "name": "Adverse Event Condition",
-    "description": "Change to patient condition that could be an unintended effect of clinical interventions.  Examples include but are not limited to rash, fever, etc.",
+    "description": "Change to patient condition that could be an unintended effect of clinical interventions. Examples include but are not limited to rash, fracture, fever, etc.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -29,7 +29,7 @@
   {
     "class": "Adverse Events",
     "name": "Adverse Event Outcome",
-    "description": "Resulting patient status or consequence following an unexpected condition change or clinical event.  Examples include but are not limited to hospitalized, recovered, recovered with sequelae, and death.",
+    "description": "Resulting patient status or consequence following an unexpected condition change or clinical event. Examples include but are not limited to hospitalized, recovered, recovered with sequelae, and death.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -227,7 +227,7 @@
   {
     "class": "Care Plans",
     "name": "Care Plan",
-    "description": "Shared plan informed by members of a coordinated care team that details conditions, needs, and goals along with strategies for addressing them.  Usage notes: Includes problems, health concerns, assessments, goals, and interventions from across care settings.  Examples include but are not limited to clinical care plans, condition-specific care plans, coordinated care plan.",
+    "description": "Shared plan informed by members of a coordinated care team that details conditions, needs, and goals along with strategies for addressing them. Usage notes: Includes problems, health concerns, assessments, goals, and interventions from across care settings. Examples include but are not limited to clinical care plans, condition-specific care plans, coordinated care plan.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -464,7 +464,7 @@
   {
     "class": "Clinical Notes",
     "name": "Discharge Summary Note",
-    "description": "Narrative summary of a patient's admission and course in a hospital or post-acute care setting.  Usage note: Must contain admission and discharge dates and locations, discharge instructions, and reason(s) for hospitalization.  Examples include but are not limited to dermatology discharge summary, hematology discharge summary, and neurology discharge summary.",
+    "description": "Narrative summary of a patient's admission and course in a hospital or post-acute care setting. Usage note: Must contain admission and discharge dates and locations, discharge instructions, and reason(s) for hospitalization. Examples include but are not limited to dermatology discharge summary, hematology discharge summary, and neurology discharge summary.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -502,7 +502,7 @@
   {
     "class": "Clinical Notes",
     "name": "History & Physical",
-    "description": "Narrative summary of current and past conditions and observations used to inform an episode of care.  Examples include but are not limited to admission, surgery, and other procedure.",
+    "description": "Narrative summary of current and past conditions and observations used to inform an episode of care. Examples include but are not limited to admission, surgery, and other procedure.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -540,7 +540,7 @@
   {
     "class": "Clinical Notes",
     "name": "Procedure Note",
-    "description": "Narrative summary of non-operative procedure.  Examples include but are not limited to interventional cardiology, gastrointestinal endoscopy, and osteopathic manipulation.",
+    "description": "Narrative summary of non-operative procedure. Examples include but are not limited to interventional cardiology, gastrointestinal endoscopy, and osteopathic manipulation.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -564,7 +564,7 @@
   {
     "class": "Clinical Notes",
     "name": "Progress Note",
-    "description": "Narrative summary of a patient's interval status during an encounter.  Examples include but are not limited to hospitalization, outpatient visit, and treatment with a post-acute care provider, or other healthcare encounter.",
+    "description": "Narrative summary of a patient's interval status during an encounter. Examples include but are not limited to hospitalization, outpatient visit, and treatment with a post-acute care provider, or other healthcare encounter.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -639,7 +639,7 @@
   {
     "class": "Clinical Tests",
     "name": "Clinical Test Status",
-    "description": "State of a clinical test.",
+    "description": "The completion status of a clinical test at the level of a single observation.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -665,9 +665,9 @@
     }
   },
   {
-    "class": "Diagnostic Imaging",
-    "name": "Diagnostic Imaging Date and Time",
-    "description": "Date and time when diagnostic imaging was performed.",
+    "class": "Communications",
+    "name": "Communication Status",
+    "description": "The current state of the communication transition.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -678,15 +678,77 @@
       ],
       "usQualityCore": [
         {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-diagnosticreport-note",
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-communication",
           "elements": [
-            "DiagnosticReport.effective[x]"
+            "Communication.status",
+            "Communication.sent"
           ]
         },
         {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-observation-clinical-result",
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-communicationdone",
           "elements": [
-            "Observation.effective[x]"
+            "Communication.status",
+            "Communication.sent"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "class": "Communications",
+    "name": "Communication Topic",
+    "description": "Purpose or content of communication.",
+    "narrative": {
+      "note": null,
+      "profileOverride": null
+    },
+    "mappings": {
+      "usCore": [
+
+      ],
+      "usQualityCore": [
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-communication",
+          "elements": [
+            "Communication.category",
+            "Communication.topic",
+            "Communication.topic.extension:codeOptions",
+            "Communication.subject"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-communicationdone",
+          "elements": [
+            "Communication.category",
+            "Communication.topic",
+            "Communication.topic.extension:codeOptions",
+            "Communication.subject"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "class": "Communications",
+    "name": "Reason Not Communicated",
+    "description": "The reason why a communication did not happen.",
+    "narrative": {
+      "note": null,
+      "profileOverride": null
+    },
+    "mappings": {
+      "usCore": [
+
+      ],
+      "usQualityCore": [
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-communicationnotdone",
+          "elements": [
+            "Communication.statusReason",
+            "Communication.status",
+            "Communication.extension:event-recorded",
+            "Communication.topic.extension:codeOptions",
+            "Communication.subject"
           ]
         }
       ]
@@ -695,7 +757,7 @@
   {
     "class": "Diagnostic Imaging",
     "name": "Diagnostic Imaging Reference",
-    "description": "Information that can be used to access a diagnostic imaging study.  Examples include but are not limited to imaging study endpoint weblink, unique identifiers, and contextual information needed to retrieve a diagnostic imaging study.",
+    "description": "The technical details of the retrieval access path to indicate network services that can be used to access DICOM studies, series, or instances content and metadata (e.g., a DICOMweb server endpoint providing QIDO-RS, WADO-RS, or WADO-URI).",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -746,7 +808,7 @@
   {
     "class": "Diagnostic Imaging",
     "name": "Diagnostic Imaging Status",
-    "description": "State of an imaging study. Examples include but are not limited to registered, available, canceled, and entered-in-error.​",
+    "description": "The current status of the imaging study- registered, available, cancelled, entered-in-error, or unknown.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -774,7 +836,7 @@
   {
     "class": "Diagnostic Imaging",
     "name": "Diagnostic Imaging Test",
-    "description": "Tests that generate visual images and require interpretation by qualified professionals.  Examples include but are not limited to computed tomography-head, radiograph-chest, and ultrasound-pelvis.",
+    "description": "Tests that generate visual images and require interpretation by qualified professionals. Examples include but are not limited to computed tomography-head, radiograph-chest, and ultrasound-pelvis.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -945,28 +1007,6 @@
   },
   {
     "class": "Encounter Information",
-    "name": "Encounter Priority",
-    "description": "Circumstances and expected timing of an encounter. For example routine, elective, urgent, emergency.",
-    "narrative": {
-      "note": null,
-      "profileOverride": null
-    },
-    "mappings": {
-      "usCore": [
-
-      ],
-      "usQualityCore": [
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-encounter",
-          "elements": [
-            "Encounter.type"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "class": "Encounter Information",
     "name": "Encounter Status",
     "description": "Current state of the encounter: Planned; Arrived; Triaged; In progress; On leave; Finished; Canceled; Entered in error; Unknown.",
     "narrative": {
@@ -1034,7 +1074,7 @@
   {
     "class": "Encounter Information",
     "name": "Present on Admission",
-    "description": "Indication of whether a patient's condition or diagnosis was known to be present at the time of admission.",
+    "description": "An indicator of whether a patient's condition or diagnosis was known to be present at the time of admission.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -1122,7 +1162,7 @@
   {
     "class": "Facility Information",
     "name": "Facility Type",
-    "description": "Category of service or resource available in a location.  Examples include but are not limited to hospital, laboratory, pharmacy, ambulatory clinic, long-term and post-acute care facility, and food pantry.",
+    "description": "Category of service or resource available in a location. Examples include but are not limited to hospital, laboratory, pharmacy, ambulatory clinic, long-term and post-acute care facility, and food pantry.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -1163,7 +1203,7 @@
   {
     "class": "Goals and Preferences",
     "name": "Advance Directive Observation",
-    "description": "Information about a patient or provider authored document indicating its location, content, type, and verification status.  Usage note: May include structured or unstructured data, whether a person has one or more advance directive documents, the type of advance directive, the location of the document, and whether it has been verified. Such documents may be used should a person be unable to communicate their wishes, preferences, or priorities to their provider.  Examples include but are not limited to an indication that a living will is on file, a reference to the location of durable medical power of attorney, and the validating provider.",
+    "description": "Information about a patient or provider authored document indicating its location, content, type, and verification status. Usage note: May include structured or unstructured data, whether a person has one or more advance directive documents, the type of advance directive, the location of the document, and whether it has been verified. Such documents may be used should a person be unable to communicate their wishes, preferences, or priorities to their provider. Examples include but are not limited to an indication that a living will is on file, a reference to the location of durable medical power of attorney, and the validating provider.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -1204,7 +1244,7 @@
   {
     "class": "Goals and Preferences",
     "name": "Patient Goals",
-    "description": "Desired outcomes of patient's care.  Examples include but are not limited to blood pressure control, functional ability, and nutrition.",
+    "description": "Desired outcomes of patient's care. Examples include but are not limited to blood pressure control, functional ability, and nutrition.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -1248,7 +1288,7 @@
   {
     "class": "Goals and Preferences",
     "name": "Treatment Intervention Preference",
-    "description": "Person's goals, preferences, and priorities for care and treatment in case that person is unable to make medical decisions because of a serious illness or injury.  Examples include but are not limited to thoughts on cardiopulmonary resuscitation, mental health treatment preferences, and thoughts on pain management.",
+    "description": "Person's goals, preferences, and priorities for care and treatment in case that person is unable to make medical decisions because of a serious illness or injury. Examples include but are not limited to thoughts on cardiopulmonary resuscitation, mental health treatment preferences, and thoughts on pain management.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -1290,7 +1330,7 @@
   {
     "class": "Health Insurance Information",
     "name": "Coverage Type",
-    "description": "Category of healthcare payers, insurance products, or benefits.  Examples include but are not limited to Medicaid, commercial, HMO, Veterans Benefits Administration, Medicare Part D, and dental.",
+    "description": "Category of healthcare payers, insurance products, or benefits. Examples include but are not limited to Medicaid, commercial, HMO, Veterans Benefits Administration, Medicare Part D, and dental.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -1337,7 +1377,7 @@
   {
     "class": "Health Insurance Information",
     "name": "Health Insurance Beneficiary",
-    "description": "Party who benefits from the health insurance coverage.",
+    "description": "The party who benefits from the health insurance coverage.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -1359,7 +1399,7 @@
   {
     "class": "Health Insurance Information",
     "name": "Health Insurance Coverage Period",
-    "description": "Time frame in which the policy is in force.",
+    "description": "The time frame in which the policy is in force.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -1602,7 +1642,7 @@
   {
     "class": "Health Status Assessments",
     "name": "Disability Status",
-    "description": "Assessment of a patient's physical, cognitive, or psychiatric disabilities.  Examples include but are not limited to American Community Survey, Veterans RAND Health Survey, and Patient-Reported Outcomes Measurement Information System (PROMIS).",
+    "description": "Assessment of a patient's physical, cognitive, or psychiatric disabilities. Examples include but are not limited to American Community Survey, Veterans RAND Health Survey, and Patient-Reported Outcomes Measurement Information System (PROMIS).",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -1654,7 +1694,7 @@
   {
     "class": "Health Status Assessments",
     "name": "Functional Status",
-    "description": "Assessment of a person's ability to perform activities of daily living and activities across other situations and settings.  Examples include but are not limited to Functional Assessment Standardized Items (FASI) and Timed Up and Go (TUG).",
+    "description": "Assessment of a person's ability to perform activities of daily living and activities across other situations and settings. Examples include but are not limited to Functional Assessment Standardized Items (FASI) and Timed Up and Go (TUG).",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -1780,58 +1820,6 @@
   },
   {
     "class": "Health Status Assessments",
-    "name": "Nutrition Assessment",
-    "description": "Assessment of a person's dietary intake.",
-    "narrative": {
-      "note": null,
-      "profileOverride": null
-    },
-    "mappings": {
-      "usCore": [
-
-      ],
-      "usQualityCore": [
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-simple-observation",
-          "elements": [
-            "Observation.category",
-            "Observation.category:us-core",
-            "Observation.code",
-            "Observation.value[x]",
-            "Observation.status",
-            "Observation.effective[x]"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-observation-screening-assessment",
-          "elements": [
-            "Observation.category",
-            "Observation.code",
-            "Observation.value[x]",
-            "Observation.status",
-            "Observation.effective[x]"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-questionnaireresponse",
-          "elements": [
-            "QuestionnaireResponse.questionnaire",
-            "QuestionnaireResponse.item.answer",
-            "QuestionnaireResponse.item.answer.value[x]",
-            "QuestionnaireResponse.authored"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-condition-problems-health-concerns",
-          "elements": [
-            "Condition.code"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "class": "Health Status Assessments",
     "name": "Physical Activity",
     "description": "Evaluation of a patient's current or usual exercise. Examples include but are not limited to frequency of muscle-strengthening physical activity, days per week with moderate to strenuous physical activity, and minutes per day of moderate to strenuous physical activity.",
     "narrative": {
@@ -1907,7 +1895,7 @@
   {
     "class": "Health Status Assessments",
     "name": "SDOH Assessment",
-    "description": "Screening questionnaire-based, structured evaluation for a Social Determinants of Health-related risk.  Examples include but are not limited to food, housing, transportation security, and health literacy.",
+    "description": "Screening questionnaire-based, structured evaluation for a Social Determinants of Health-related risk. Examples include but are not limited to food, housing, transportation security, and health literacy.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -2029,128 +2017,8 @@
   },
   {
     "class": "Healthcare Information Attributes",
-    "name": "Body Site",
-    "description": "Anatomical location.  Usage note: This may include associated anatomical qualifiers such as relative location, directionality, number, plane, and laterality.",
-    "narrative": {
-      "note": null,
-      "profileOverride": null
-    },
-    "mappings": {
-      "usCore": [
-
-      ],
-      "usQualityCore": [
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis",
-          "elements": [
-            "Condition.bodysite"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-condition-problems-health-concerns",
-          "elements": [
-            "Condition.bodysite"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "class": "Healthcare Information Attributes",
-    "name": "Diagnostic Report Date and Time",
-    "description": "Date and time a report containing test results or clinical interpretation was made available to providers.",
-    "narrative": {
-      "note": null,
-      "profileOverride": null
-    },
-    "mappings": {
-      "usCore": [
-
-      ],
-      "usQualityCore": [
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-observation-lab",
-          "elements": [
-            "Observation.issued"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-diagnosticreport-lab",
-          "elements": [
-            "DiagnosticReport.issued"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "class": "Healthcare Information Attributes",
-    "name": "Order Status",
-    "description": "State of a request for a healthcare service or intervention.",
-    "narrative": {
-      "note": null,
-      "profileOverride": null
-    },
-    "mappings": {
-      "usCore": [
-
-      ],
-      "usQualityCore": [
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-devicerequest",
-          "elements": [
-            "DeviceRequest.status"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-immunization",
-          "elements": [
-            "Immunization.status"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-medicationadministration",
-          "elements": [
-            "MedicationAdministration.status"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-medicationdispense",
-          "elements": [
-            "MedicationDispense.status"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-medicationrequest",
-          "elements": [
-            "MedicationRequest.status"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-procedure",
-          "elements": [
-            "Procedure.status"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-servicerequest",
-          "elements": [
-            "ServiceRequest.status"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-task",
-          "elements": [
-            "Task.status"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "class": "Healthcare Information Attributes",
     "name": "Reason Not Performed",
-    "description": "Explanation or justification provided when a planned care activity or practice guideline is not carried out.  Usage note: Include with at least procedure, immunization, and medication.",
+    "description": "Explanation or justification provided when an order or practice guideline is not carried out. Usage note: Should be included with a procedure, immunization, and medication.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -2224,7 +2092,7 @@
             "DeviceRequest.reasonCode",
             "DeviceRequest.status",
             "DeviceRequest.code[x]",
-            "DeviceRequest.code[x].extension:codeOptions",
+            "DeviceRequest.code[x]:codeCodeableConcept.extension:codeOptions",
             "DeviceRequest.modifierExtension:doNotPerform"
           ]
         },
@@ -2243,7 +2111,7 @@
   {
     "class": "Immunizations",
     "name": "Immunization Record Source",
-    "description": "Indicator that the information source is responsible for the administration of the vaccine.  Examples include but are not limited to organization responsible for administering the immunization and an external record.",
+    "description": "Immunization event information source. Examples include but are not limited to facility administering the immunization and an external record.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -2273,7 +2141,7 @@
   {
     "class": "Immunizations",
     "name": "Immunization Status",
-    "description": "State of an immunization event.  Examples include but are not limited to completed, entered in error, and not done.",
+    "description": "State of an immunization event.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -2357,7 +2225,7 @@
   {
     "class": "Immunizations",
     "name": "Vaccination Administration Date and Time",
-    "description": "Date and time the vaccination event occurred.",
+    "description": "The date and time the vaccination event occurred.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -2479,7 +2347,7 @@
   {
     "class": "Laboratory",
     "name": "Specimen Condition Acceptability",
-    "description": "Information about a specimen, including the container, that is used to determine a laboratory's criteria for acceptability.  Usage note: This may include information about the contents of the container, the container, and the label.  Examples include but are not limited to hemolyzed, clotted, container leaking, and missing patient name.",
+    "description": "Information about a specimen, including the container, that is used to determine a laboratory's criteria for acceptability. Usage note: This may include information about the contents of the container, the container, and the label. Examples include but are not limited to hemolyzed, clotted, container leaking, and missing patient name.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -2634,8 +2502,36 @@
   },
   {
     "class": "Laboratory",
+    "name": "Laboratory Result Report Date and Time",
+    "description": "The date and time when the laboratory result(s) report is made available to inform clinical decision making.",
+    "narrative": {
+      "note": null,
+      "profileOverride": null
+    },
+    "mappings": {
+      "usCore": [
+
+      ],
+      "usQualityCore": [
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-observation-lab",
+          "elements": [
+            "Observation.issued"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-diagnosticreport-lab",
+          "elements": [
+            "DiagnosticReport.issued"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "class": "Laboratory",
     "name": "Specimen Collection Date and Time",
-    "description": "Date and time when the specimen was obtained.",
+    "description": "Date and time the test sample was collected.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -2656,30 +2552,6 @@
           "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-diagnosticreport-lab",
           "elements": [
             "DiagnosticReport.effective[x]"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "class": "Laboratory",
-    "name": "Specimen Collection Method",
-    "description": "Technique or procedure used to obtain a specimen.  Examples include but are not limited to venipuncture, swab, biopsy, aspiration, and catheter collection.",
-    "narrative": {
-      "note": null,
-      "profileOverride": null
-    },
-    "mappings": {
-      "usCore": [
-        {
-          "profile": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-specimen|9.0.0"
-        }
-      ],
-      "usQualityCore": [
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-observation-lab",
-          "elements": [
-            "Observation.specimen"
           ]
         }
       ]
@@ -2730,7 +2602,7 @@
   {
     "class": "Medical Devices",
     "name": "Unique Device Identifier (UDI)",
-    "description": "Numeric or alphanumeric code that uniquely identifies a medical device.  Usage note: Contains a device identifier (DI) and one or more production identifiers (PI).",
+    "description": "Numeric or alphanumeric code that uniquely identifies a medical device. Usage note: Contains a device identifier (DI) and one or more production identifiers (PI).",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -2961,7 +2833,7 @@
   {
     "class": "Medications",
     "name": "Medication Adherence",
-    "description": "Statement of whether a medication has been consumed according to instructions.  Examples include but are not limited to taking as directed, taking less than directed, and not taking.",
+    "description": "Statement of whether a medication has been consumed according to instructions. Examples include but are not limited to taking as directed, taking less than directed, and not taking.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -2989,7 +2861,7 @@
   {
     "class": "Medications",
     "name": "Medication Administration",
-    "description": "Information about the event of a patient consuming or otherwise being given a medication.  Examples include but are not limited to date and time a patient ingested a tablet and who administered an injection.",
+    "description": "Information about the event of a patient consuming or otherwise being given a medication. Examples include but are not limited to swallowing a tablet, administering an injection, and a long running infusion.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -3101,8 +2973,8 @@
   },
   {
     "class": "Medications",
-    "name": "Medication Dispense Quantity",
-    "description": "Quantity of medication dispensed and requested to be dispensed.  Examples include but are not limited to 480 mL of oral solution dispensed to a patient and 30 tablets ordered to be dispensed by a pharmacy.",
+    "name": "Medication Quantity",
+    "description": "The amount of medication, including the unit of measure, that is prescribed or dispensed.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -3254,7 +3126,7 @@
   {
     "class": "Medications",
     "name": "Date and Time Medication Administered",
-    "description": "Date and time or interval of time during which an administration took place. Usage note: This may be valued with the planned administration date and time if the notGiven element is true.",
+    "description": "A specific date/time or interval of time during which the administration took place (or did not take place, when the 'notGiven' attribute is true).",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -3288,7 +3160,7 @@
   {
     "class": "Medications",
     "name": "Date and Time Medication Prescribed",
-    "description": "Date and time when a prescription was authored.",
+    "description": "The date when the prescription was initially written or authored.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -3316,7 +3188,7 @@
   {
     "class": "Newborn's Delivery Information",
     "name": "Birth Outcome",
-    "description": "Clinical status and health indicators of the newborn including clinical event during labor, delivery, and the immediate post‑partum period.",
+    "description": "The clinical status and health indicators of the newborn including clinical event during labor, delivery, and the immediate post-partum period.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -3362,7 +3234,7 @@
   {
     "class": "Newborn's Delivery Information",
     "name": "Gestational Age at Delivery",
-    "description": "Length of time a fetus developed in the womb.​",
+    "description": "Gestational age at delivery refers to how far along the pregnancy is at delivery, generally expressed as a combination of weeks and days.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -3385,7 +3257,7 @@
   {
     "class": "Newborn's Delivery Information",
     "name": "Birth Date and Time",
-    "description": "Known or estimated date and time of the patient's birth.",
+    "description": "The recorded date time of birth of the newborn documented in the fetal record.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -3555,7 +3427,7 @@
   {
     "class": "Orders",
     "name": "Medical Device Order",
-    "description": "Provider-authored request for medical devices.  Examples include but are not limited to therapeutic footwear, insulin infusion pump, and continuous positive airway pressure (CPAP) machine.",
+    "description": "Provider-authored request for medical devices. Examples include but are not limited to therapeutic footwear, insulin infusion pump, and continuous positive airway pressure (CPAP) machine.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -3656,7 +3528,7 @@
   {
     "class": "Orders",
     "name": "Nutrition Order",
-    "description": "Provider-authored request for therapeutic diet, nutrition support, and nutrition to promote and maintain health.  Examples include but are not limited to nothing by mouth (NPO), cardiac diet, Mediterranean diet, low fermentable oligosaccharides, disaccharides, monosaccharides, and polyols (FODMAP) diet, whole food diet, clear liquid diet, enteral nutrition, and nutritional supplement.",
+    "description": "A provider-authored request for nutrition support such as therapeutic diets, enteral feedings, parenteral nutrition, or oral nutritional supplements.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -4029,7 +3901,7 @@
   {
     "class": "Patient Demographics/Information",
     "name": "Patient Identifier",
-    "description": "Sequence of characters assigned by an organization to refer to a patient.  Examples include but are not limited to Medical Record Number.",
+    "description": "An identifier for the patient.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -4288,7 +4160,7 @@
   {
     "class": "Pregnancy Information",
     "name": "Delivery Procedures",
-    "description": "Method by which a newborn is delivered. Examples include but are not limited to vaginal delivery and cesarean section.",
+    "description": "The method by which a baby is delivered (e.g., vaginal delivery, cesarean section).",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -4339,7 +4211,7 @@
   {
     "class": "Pregnancy Information",
     "name": "Fetal Presentation",
-    "description": "Anatomical part of the fetus closest to the maternal pelvic inlet at the onset of labor.​",
+    "description": "The anatomical part of the fetus closest to the maternal pelvic inlet at the onset of labor.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -4408,7 +4280,7 @@
   {
     "class": "Pregnancy Information",
     "name": "Parity",
-    "description": "Number of pregnancies reaching twenty weeks and zero (20 0/7) days of gestation or beyond, including a present pregnancy.​",
+    "description": "Parity is defined as the number of pregnancies reaching 20 weeks and 0 days of gestation or beyond, including the present pregnancy",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -4477,7 +4349,7 @@
   {
     "class": "Pregnancy Information",
     "name": "Term Births",
-    "description": "Number of deliveries that have occurred at thirty-seven weeks and zero (37 0/7) days of gestation or after.​",
+    "description": "Number of deliveries that have occurred at 37 0/7 weeks of gestation, or after.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -4500,7 +4372,7 @@
   {
     "class": "Pregnancy Information",
     "name": "Delivery Date and Time",
-    "description": "Date and time when the newborn is completely delivered. Usage note: This includes vaginal and cesarean delivery.",
+    "description": "The date and time when the newborn is completely delivered, either by full expulsion from the birth canal or full removal from the uterus, documented in the maternal record.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -4523,7 +4395,7 @@
   {
     "class": "Problems",
     "name": "Condition Status",
-    "description": "State of a disease, problem, or condition at a given point in time.  Examples include but are not limited to active, resolved, recurrence, and remission.",
+    "description": "Statement of how a diagnosis, problem, or condition presents or manifests in the patient. Examples include but are not limited to active, resolved, recurrence, and remission.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -4565,8 +4437,7 @@
         {
           "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis",
           "elements": [
-            "Condition.recordedDate",
-            "Condition.extension:assertedDate"
+            "Condition.recordedDate"
           ]
         }
       ]
@@ -4677,7 +4548,7 @@
   {
     "class": "Procedures",
     "name": "Performance Time",
-    "description": "Time and/or date an activity is performed.  Examples include but are not limited to vaccine or medication administration times, surgery start time, time ultrasound performed, and laboratory specimen collection time.",
+    "description": "Time and/or date an activity is performed. Examples include but are not limited to vaccine or medication administration times, surgery start time, time ultrasound performed, and laboratory specimen collection time.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -4781,7 +4652,7 @@
   {
     "class": "Procedures",
     "name": "Procedure Status",
-    "description": "Status of planned or performed activity.  Examples include but are not limited to in-progress, completed, and not done.",
+    "description": "The status of planned or performed activity.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -4818,7 +4689,7 @@
   {
     "class": "Procedures",
     "name": "Procedure Type",
-    "description": "Kind of planned or performed activity.",
+    "description": "The specific type of medical procedure performed.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -4986,10 +4857,10 @@
   {
     "class": "Provenance",
     "name": "Author",
-    "description": "Actor that created or revised the data.  Usage note: The actor may be a provider, a patient, a device, an outside medical record, or something else. The source of the information can be used to form assessments about its quality, reliability, trustworthiness, or can indicate where to go to determine the origins of the information.",
+    "description": "Actor that created or revised the data. Usage note: The actor may be a provider, a patient, a device, an outside medical record, or something else. The source of the information can be used to form assessments about its quality, reliability, trustworthiness, or can indicate where to go to determine the origins of the information.",
     "narrative": {
       "note": null,
-      "profileOverride": null
+      "profileOverride": "[Individual Provenance](provenance.html)"
     },
     "mappings": {
       "usCore": [
@@ -5092,14 +4963,14 @@
           "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-medicationrequested",
           "elements": [
             "MedicationRequest.requester",
-            "MedicationRequest.reportedReference"
+            "MedicationRequest.reported[x]:reportedReference"
           ]
         },
         {
           "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-medicationprohibited",
           "elements": [
             "MedicationRequest.requester",
-            "MedicationRequest.reportedReference"
+            "MedicationRequest.reported[x]:reportedReference"
           ]
         },
         {
@@ -5260,10 +5131,10 @@
   {
     "class": "Provenance",
     "name": "Author Role",
-    "description": "Category of actor that participated in the creation or revision of data.  Usage note: The source of the information can be used to form assessments about its quality, reliability, trustworthiness, or can indicate where to go to determine the origins of the information.  Examples include but are not limited to provider, patient, family member, and device.",
+    "description": "Category of actor that participated in the creation or revision of data. Usage note: The source of the information can be used to form assessments about its quality, reliability, trustworthiness, or can indicate where to go to determine the origins of the information. Examples include but are not limited to provider, patient, family member, and device.",
     "narrative": {
       "note": null,
-      "profileOverride": null
+      "profileOverride": "[Individual Provenance](provenance.html)"
     },
     "mappings": {
       "usCore": [
@@ -5292,6 +5163,40 @@
       ],
       "usQualityCore": [
 
+      ]
+    }
+  },
+  {
+    "class": "Referrals",
+    "name": "Referral Status",
+    "description": "The current state of a referral e.g., draft, active, on-hold, revoked, completed, entered-in-error, unknown.",
+    "narrative": {
+      "note": null,
+      "profileOverride": null
+    },
+    "mappings": {
+      "usCore": [
+
+      ],
+      "usQualityCore": [
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-servicerequest",
+          "elements": [
+            "ServiceRequest.status"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-serviceprohibited",
+          "elements": [
+            "ServiceRequest.status"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-servicerequested",
+          "elements": [
+            "ServiceRequest.status"
+          ]
+        }
       ]
     }
   },
@@ -5330,9 +5235,9 @@
     }
   },
   {
-    "class": "Referrals",
-    "name": "Referral Status",
-    "description": "State of a referral. Examples include but are not limited to draft, active, on-hold, revoked, completed, entered-in-error, unknown",
+    "class": "Task",
+    "name": "Task Code",
+    "description": "Identifies the type of task that is involved.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -5343,21 +5248,73 @@
       ],
       "usQualityCore": [
         {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-servicerequest",
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-task",
           "elements": [
-            "ServiceRequest.status"
+            "Task.code",
+            "Task.focus",
+            "Task.basedOn",
+            "Task.executionPeriod",
+            "Task.for"
           ]
         },
         {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-serviceprohibited",
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-taskrejected",
           "elements": [
-            "ServiceRequest.status"
+            "Task.code",
+            "Task.focus",
+            "Task.basedOn",
+            "Task.executionPeriod",
+            "Task.for"
           ]
         },
         {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-servicerequested",
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-taskdone",
           "elements": [
-            "ServiceRequest.status"
+            "Task.code",
+            "Task.focus",
+            "Task.basedOn",
+            "Task.executionPeriod",
+            "Task.for"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "class": "Task",
+    "name": "Task Status",
+    "description": "The current status of the task.",
+    "narrative": {
+      "note": null,
+      "profileOverride": null
+    },
+    "mappings": {
+      "usCore": [
+
+      ],
+      "usQualityCore": [
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-task",
+          "elements": [
+            "Task.status",
+            "Task.statusReason",
+            "Task.reasonCode"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-taskrejected",
+          "elements": [
+            "Task.status",
+            "Task.statusReason",
+            "Task.reasonCode"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-taskdone",
+          "elements": [
+            "Task.status",
+            "Task.statusReason",
+            "Task.reasonCode"
           ]
         }
       ]
@@ -5556,7 +5513,7 @@
   {
     "class": "Vital Signs",
     "name": "Pain Severity",
-    "description": "Patient's self‑reported or clinically observed assessment of the intensity of pain, expressed using a standardized scale or measure.",
+    "description": "A patient's self-reported or clinically observed assessment of the intensity of pain, expressed using a standardized scale or measure.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -5649,116 +5606,6 @@
       ],
       "usQualityCore": [
 
-      ]
-    }
-  },
-  {
-    "class": "Workflow",
-    "name": "Communication",
-    "description": "An exchange of information between parties to support the delivery, coordination, and management of healthcare.",
-    "narrative": {
-      "note": null,
-      "profileOverride": null
-    },
-    "mappings": {
-      "usCore": [
-
-      ],
-      "usQualityCore": [
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-communication",
-          "elements": [
-            "Communication.status",
-            "Communication.sent",
-            "Communication.category",
-            "Communication.topic",
-            "Communication.topic.extension:codeOptions",
-            "Communication.subject",
-            "Communication.statusReason",
-            "Communication.extension:event-recorded"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-communicationdone",
-          "elements": [
-            "Communication.status",
-            "Communication.sent",
-            "Communication.category",
-            "Communication.topic",
-            "Communication.topic.extension:codeOptions",
-            "Communication.subject",
-            "Communication.statusReason",
-            "Communication.extension:event-recorded"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-communicationnotdone",
-          "elements": [
-            "Communication.status",
-            "Communication.sent",
-            "Communication.category",
-            "Communication.topic",
-            "Communication.topic.extension:codeOptions",
-            "Communication.subject",
-            "Communication.statusReason",
-            "Communication.extension:event-recorded"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "class": "Workflow",
-    "name": "Task",
-    "description": "Activity supporting healthcare.  Usage note: Tasks may represent activities at various stages of execution. Examples include requested, assigned, scheduled, in progress, or completed.",
-    "narrative": {
-      "note": null,
-      "profileOverride": null
-    },
-    "mappings": {
-      "usCore": [
-
-      ],
-      "usQualityCore": [
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-task",
-          "elements": [
-            "Task.code",
-            "Task.focus",
-            "Task.basedOn",
-            "Task.executionPeriod",
-            "Task.for",
-            "Task.status",
-            "Task.statusReason",
-            "Task.reasonCode"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-taskrejected",
-          "elements": [
-            "Task.code",
-            "Task.focus",
-            "Task.basedOn",
-            "Task.executionPeriod",
-            "Task.for",
-            "Task.status",
-            "Task.statusReason",
-            "Task.reasonCode"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-taskdone",
-          "elements": [
-            "Task.code",
-            "Task.focus",
-            "Task.basedOn",
-            "Task.executionPeriod",
-            "Task.for",
-            "Task.status",
-            "Task.statusReason",
-            "Task.reasonCode"
-          ]
-        }
       ]
     }
   }
