@@ -5571,9 +5571,7 @@
             "Communication.category",
             "Communication.topic",
             "Communication.topic.extension:codeOptions",
-            "Communication.subject",
-            "Communication.statusReason",
-            "Communication.extension:event-recorded"
+            "Communication.subject"
           ]
         },
         {
@@ -5584,18 +5582,13 @@
             "Communication.category",
             "Communication.topic",
             "Communication.topic.extension:codeOptions",
-            "Communication.subject",
-            "Communication.statusReason",
-            "Communication.extension:event-recorded"
+            "Communication.subject"
           ]
         },
         {
           "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-communicationnotdone",
           "elements": [
             "Communication.status",
-            "Communication.sent",
-            "Communication.category",
-            "Communication.topic",
             "Communication.topic.extension:codeOptions",
             "Communication.subject",
             "Communication.statusReason",

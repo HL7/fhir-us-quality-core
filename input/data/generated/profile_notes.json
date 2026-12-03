@@ -8,8 +8,8 @@
         "dataElements": [
           {
             "class": "Adverse Events",
-            "name": "Adverse Event Condition",
-            "path": "uscdiquality.html#data-element-adverse-events-adverse-event-condition"
+            "name": "Adverse Event Outcome",
+            "path": "uscdiquality.html#data-element-adverse-events-adverse-event-outcome"
           }
         ]
       },
@@ -19,8 +19,8 @@
         "dataElements": [
           {
             "class": "Adverse Events",
-            "name": "Adverse Event Condition",
-            "path": "uscdiquality.html#data-element-adverse-events-adverse-event-condition"
+            "name": "Adverse Event Outcome",
+            "path": "uscdiquality.html#data-element-adverse-events-adverse-event-outcome"
           }
         ]
       },
@@ -30,8 +30,8 @@
         "dataElements": [
           {
             "class": "Adverse Events",
-            "name": "Adverse Event Condition",
-            "path": "uscdiquality.html#data-element-adverse-events-adverse-event-condition"
+            "name": "Adverse Event Outcome",
+            "path": "uscdiquality.html#data-element-adverse-events-adverse-event-outcome"
           }
         ]
       },
@@ -41,8 +41,8 @@
         "dataElements": [
           {
             "class": "Adverse Events",
-            "name": "Adverse Event Condition",
-            "path": "uscdiquality.html#data-element-adverse-events-adverse-event-condition"
+            "name": "Adverse Event Outcome",
+            "path": "uscdiquality.html#data-element-adverse-events-adverse-event-outcome"
           }
         ]
       },
@@ -63,8 +63,8 @@
         "dataElements": [
           {
             "class": "Adverse Events",
-            "name": "Adverse Event Condition",
-            "path": "uscdiquality.html#data-element-adverse-events-adverse-event-condition"
+            "name": "Adverse Event Outcome",
+            "path": "uscdiquality.html#data-element-adverse-events-adverse-event-outcome"
           }
         ]
       },
@@ -80,8 +80,8 @@
         ]
       },
       {
-        "path": "subject",
-        "short": "Subject impacted by event",
+        "path": "resultingCondition",
+        "short": "Effect on the subject due to this event",
         "dataElements": [
           {
             "class": "Adverse Events",
@@ -116,9 +116,7 @@
           "fhir": {
             "mandatory": true
           },
-          "usQualityCore": {
-            "uscdiQuality": true
-          }
+          "usQualityCore": {}
         },
         {
           "path": "date",
@@ -136,6 +134,13 @@
         },
         {
           "path": "recordedDate",
+          "fhir": {},
+          "usQualityCore": {
+            "uscdiQuality": true
+          }
+        },
+        {
+          "path": "resultingCondition",
           "fhir": {},
           "usQualityCore": {
             "uscdiQuality": true
@@ -276,17 +281,6 @@
             "path": "uscdiquality.html#data-element-allergies-and-intolerances-allergy-intolerance-recorded-date-and-time"
           }
         ]
-      },
-      {
-        "path": "recorder",
-        "short": "Who recorded the sensitivity",
-        "dataElements": [
-          {
-            "class": "Provenance",
-            "name": "Author",
-            "path": "uscdiquality.html#data-element-provenance-author"
-          }
-        ]
       }
     ],
     "usCore": {
@@ -354,9 +348,7 @@
           "usCore": {
             "uscdi": true
           },
-          "usQualityCore": {
-            "uscdiQuality": true
-          }
+          "usQualityCore": {}
         },
         {
           "path": "lastOccurrence",
@@ -437,11 +429,6 @@
             "class": "Care Plans",
             "name": "Care Plan",
             "path": "uscdiquality.html#data-element-care-plans-care-plan"
-          },
-          {
-            "class": "Provenance",
-            "name": "Author",
-            "path": "uscdiquality.html#data-element-provenance-author"
           }
         ]
       },
@@ -745,9 +732,9 @@
         "short": "Message category",
         "dataElements": [
           {
-            "class": "Communications",
-            "name": "Communication Topic",
-            "path": "uscdiquality.html#data-element-communications-communication-topic"
+            "class": "Workflow",
+            "name": "Communication",
+            "path": "uscdiquality.html#data-element-workflow-communication"
           }
         ]
       },
@@ -756,9 +743,9 @@
         "short": "When sent",
         "dataElements": [
           {
-            "class": "Communications",
-            "name": "Communication Status",
-            "path": "uscdiquality.html#data-element-communications-communication-status"
+            "class": "Workflow",
+            "name": "Communication",
+            "path": "uscdiquality.html#data-element-workflow-communication"
           }
         ]
       },
@@ -767,9 +754,9 @@
         "short": "preparation | in-progress | not-done | on-hold | stopped | completed | entered-in-error | unknown",
         "dataElements": [
           {
-            "class": "Communications",
-            "name": "Communication Status",
-            "path": "uscdiquality.html#data-element-communications-communication-status"
+            "class": "Workflow",
+            "name": "Communication",
+            "path": "uscdiquality.html#data-element-workflow-communication"
           }
         ]
       },
@@ -778,9 +765,9 @@
         "short": "Focus of message",
         "dataElements": [
           {
-            "class": "Communications",
-            "name": "Communication Topic",
-            "path": "uscdiquality.html#data-element-communications-communication-topic"
+            "class": "Workflow",
+            "name": "Communication",
+            "path": "uscdiquality.html#data-element-workflow-communication"
           }
         ]
       },
@@ -789,9 +776,9 @@
         "short": "Description of the purpose/content",
         "dataElements": [
           {
-            "class": "Communications",
-            "name": "Communication Topic",
-            "path": "uscdiquality.html#data-element-communications-communication-topic"
+            "class": "Workflow",
+            "name": "Communication",
+            "path": "uscdiquality.html#data-element-workflow-communication"
           }
         ]
       },
@@ -800,9 +787,9 @@
         "short": "Url of a value set of candidate topics",
         "dataElements": [
           {
-            "class": "Communications",
-            "name": "Communication Topic",
-            "path": "uscdiquality.html#data-element-communications-communication-topic"
+            "class": "Workflow",
+            "name": "Communication",
+            "path": "uscdiquality.html#data-element-workflow-communication"
           }
         ]
       }
@@ -913,9 +900,9 @@
         "short": "Message category",
         "dataElements": [
           {
-            "class": "Communications",
-            "name": "Communication Topic",
-            "path": "uscdiquality.html#data-element-communications-communication-topic"
+            "class": "Workflow",
+            "name": "Communication",
+            "path": "uscdiquality.html#data-element-workflow-communication"
           }
         ]
       },
@@ -924,9 +911,9 @@
         "short": "When sent",
         "dataElements": [
           {
-            "class": "Communications",
-            "name": "Communication Status",
-            "path": "uscdiquality.html#data-element-communications-communication-status"
+            "class": "Workflow",
+            "name": "Communication",
+            "path": "uscdiquality.html#data-element-workflow-communication"
           }
         ]
       },
@@ -935,9 +922,9 @@
         "short": "preparation | in-progress | on-hold | stopped | completed",
         "dataElements": [
           {
-            "class": "Communications",
-            "name": "Communication Status",
-            "path": "uscdiquality.html#data-element-communications-communication-status"
+            "class": "Workflow",
+            "name": "Communication",
+            "path": "uscdiquality.html#data-element-workflow-communication"
           }
         ]
       },
@@ -946,9 +933,9 @@
         "short": "Focus of message",
         "dataElements": [
           {
-            "class": "Communications",
-            "name": "Communication Topic",
-            "path": "uscdiquality.html#data-element-communications-communication-topic"
+            "class": "Workflow",
+            "name": "Communication",
+            "path": "uscdiquality.html#data-element-workflow-communication"
           }
         ]
       },
@@ -957,9 +944,9 @@
         "short": "Description of the purpose/content",
         "dataElements": [
           {
-            "class": "Communications",
-            "name": "Communication Topic",
-            "path": "uscdiquality.html#data-element-communications-communication-topic"
+            "class": "Workflow",
+            "name": "Communication",
+            "path": "uscdiquality.html#data-element-workflow-communication"
           }
         ]
       },
@@ -968,9 +955,9 @@
         "short": "Url of a value set of candidate topics",
         "dataElements": [
           {
-            "class": "Communications",
-            "name": "Communication Topic",
-            "path": "uscdiquality.html#data-element-communications-communication-topic"
+            "class": "Workflow",
+            "name": "Communication",
+            "path": "uscdiquality.html#data-element-workflow-communication"
           }
         ]
       }
@@ -1081,9 +1068,9 @@
         "short": "Captures the recorded date of the communication",
         "dataElements": [
           {
-            "class": "Communications",
-            "name": "Reason Not Communicated",
-            "path": "uscdiquality.html#data-element-communications-reason-not-communicated"
+            "class": "Workflow",
+            "name": "Communication",
+            "path": "uscdiquality.html#data-element-workflow-communication"
           }
         ]
       },
@@ -1092,9 +1079,9 @@
         "short": "not-done",
         "dataElements": [
           {
-            "class": "Communications",
-            "name": "Reason Not Communicated",
-            "path": "uscdiquality.html#data-element-communications-reason-not-communicated"
+            "class": "Workflow",
+            "name": "Communication",
+            "path": "uscdiquality.html#data-element-workflow-communication"
           }
         ]
       },
@@ -1103,9 +1090,9 @@
         "short": "Reason for current status",
         "dataElements": [
           {
-            "class": "Communications",
-            "name": "Reason Not Communicated",
-            "path": "uscdiquality.html#data-element-communications-reason-not-communicated"
+            "class": "Workflow",
+            "name": "Communication",
+            "path": "uscdiquality.html#data-element-workflow-communication"
           }
         ]
       },
@@ -1114,9 +1101,9 @@
         "short": "Focus of message",
         "dataElements": [
           {
-            "class": "Communications",
-            "name": "Reason Not Communicated",
-            "path": "uscdiquality.html#data-element-communications-reason-not-communicated"
+            "class": "Workflow",
+            "name": "Communication",
+            "path": "uscdiquality.html#data-element-workflow-communication"
           }
         ]
       },
@@ -1125,9 +1112,9 @@
         "short": "Url of a value set of candidate topics",
         "dataElements": [
           {
-            "class": "Communications",
-            "name": "Reason Not Communicated",
-            "path": "uscdiquality.html#data-element-communications-reason-not-communicated"
+            "class": "Workflow",
+            "name": "Communication",
+            "path": "uscdiquality.html#data-element-workflow-communication"
           }
         ]
       }
@@ -1268,6 +1255,17 @@
         ]
       },
       {
+        "path": "bodySite",
+        "short": "Anatomical location, if relevant",
+        "dataElements": [
+          {
+            "class": "Healthcare Information Attributes",
+            "name": "Body Site",
+            "path": "uscdiquality.html#data-element-healthcare-information-attributes-body-site"
+          }
+        ]
+      },
+      {
         "path": "code",
         "short": "Identification of the condition, problem or diagnosis",
         "dataElements": [
@@ -1286,6 +1284,17 @@
             "class": "Encounter Information",
             "name": "Encounter Diagnosis",
             "path": "uscdiquality.html#data-element-encounter-information-encounter-diagnosis"
+          }
+        ]
+      },
+      {
+        "path": "extension:assertedDate",
+        "short": "Date the condition was first asserted",
+        "dataElements": [
+          {
+            "class": "Problems",
+            "name": "Date of Diagnosis",
+            "path": "uscdiquality.html#data-element-problems-date-of-diagnosis"
           }
         ]
       },
@@ -1310,17 +1319,6 @@
             "path": "uscdiquality.html#data-element-problems-date-of-diagnosis"
           }
         ]
-      },
-      {
-        "path": "recorder",
-        "short": "Who recorded the condition",
-        "dataElements": [
-          {
-            "class": "Provenance",
-            "name": "Author",
-            "path": "uscdiquality.html#data-element-provenance-author"
-          }
-        ]
       }
     ],
     "usCore": {
@@ -1334,7 +1332,8 @@
           "fhir": {},
           "usCore": {},
           "usQualityCore": {
-            "mustSupport": true
+            "mustSupport": true,
+            "uscdiQuality": true
           }
         },
         {
@@ -1362,6 +1361,14 @@
             "mandatory": true,
             "mustSupport": true
           },
+          "usQualityCore": {
+            "uscdiQuality": true
+          }
+        },
+        {
+          "path": "bodySite",
+          "fhir": {},
+          "usCore": {},
           "usQualityCore": {
             "uscdiQuality": true
           }
@@ -1418,9 +1425,7 @@
           "usCore": {
             "uscdi": true
           },
-          "usQualityCore": {
-            "uscdiQuality": true
-          }
+          "usQualityCore": {}
         }
       ]
     },
@@ -1481,6 +1486,17 @@
         ]
       },
       {
+        "path": "bodySite",
+        "short": "Anatomical location, if relevant",
+        "dataElements": [
+          {
+            "class": "Healthcare Information Attributes",
+            "name": "Body Site",
+            "path": "uscdiquality.html#data-element-healthcare-information-attributes-body-site"
+          }
+        ]
+      },
+      {
         "path": "category:us-core",
         "short": "problem-list-item | health-concern",
         "dataElements": [
@@ -1530,6 +1546,11 @@
             "class": "Health Status Assessments",
             "name": "Mental/Cognitive Status",
             "path": "uscdiquality.html#data-element-health-status-assessments-mental-cognitive-status"
+          },
+          {
+            "class": "Health Status Assessments",
+            "name": "Nutrition Assessment",
+            "path": "uscdiquality.html#data-element-health-status-assessments-nutrition-assessment"
           },
           {
             "class": "Health Status Assessments",
@@ -1588,17 +1609,6 @@
             "class": "Problems",
             "name": "Date of Diagnosis",
             "path": "uscdiquality.html#data-element-problems-date-of-diagnosis"
-          }
-        ]
-      },
-      {
-        "path": "recorder",
-        "short": "Who recorded the condition",
-        "dataElements": [
-          {
-            "class": "Provenance",
-            "name": "Author",
-            "path": "uscdiquality.html#data-element-provenance-author"
           }
         ]
       },
@@ -1717,6 +1727,14 @@
           }
         },
         {
+          "path": "bodySite",
+          "fhir": {},
+          "usCore": {},
+          "usQualityCore": {
+            "uscdiQuality": true
+          }
+        },
+        {
           "path": "subject",
           "fhir": {
             "mandatory": true
@@ -1762,9 +1780,7 @@
           "usCore": {
             "uscdi": true
           },
-          "usQualityCore": {
-            "uscdiQuality": true
-          }
+          "usQualityCore": {}
         }
       ]
     },
@@ -2571,6 +2587,11 @@
         "dataElements": [
           {
             "class": "Healthcare Information Attributes",
+            "name": "Order Status",
+            "path": "uscdiquality.html#data-element-healthcare-information-attributes-order-status"
+          },
+          {
+            "class": "Healthcare Information Attributes",
             "name": "Reason Not Performed",
             "path": "uscdiquality.html#data-element-healthcare-information-attributes-reason-not-performed"
           },
@@ -2957,20 +2978,9 @@
         "short": "DateTime this version was made",
         "dataElements": [
           {
-            "class": "Laboratory",
-            "name": "Laboratory Result Report Date and Time",
-            "path": "uscdiquality.html#data-element-laboratory-laboratory-result-report-date-and-time"
-          }
-        ]
-      },
-      {
-        "path": "performer",
-        "short": "Responsible Diagnostic Service",
-        "dataElements": [
-          {
-            "class": "Provenance",
-            "name": "Author",
-            "path": "uscdiquality.html#data-element-provenance-author"
+            "class": "Healthcare Information Attributes",
+            "name": "Diagnostic Report Date and Time",
+            "path": "uscdiquality.html#data-element-healthcare-information-attributes-diagnostic-report-date-and-time"
           }
         ]
       },
@@ -3108,9 +3118,7 @@
           "usCore": {
             "mustSupport": true
           },
-          "usQualityCore": {
-            "uscdiQuality": true
-          }
+          "usQualityCore": {}
         },
         {
           "path": "resultsInterpreter",
@@ -3225,6 +3233,11 @@
         "short": "Diagnostically relevant time (typically the time of the procedure)",
         "dataElements": [
           {
+            "class": "Diagnostic Imaging",
+            "name": "Diagnostic Imaging Date and Time",
+            "path": "uscdiquality.html#data-element-diagnostic-imaging-diagnostic-imaging-date-and-time"
+          },
+          {
             "class": "Procedures",
             "name": "Performance Time",
             "path": "uscdiquality.html#data-element-procedures-performance-time"
@@ -3239,17 +3252,6 @@
             "class": "Diagnostic Imaging",
             "name": "Diagnostic Imaging Reference",
             "path": "uscdiquality.html#data-element-diagnostic-imaging-diagnostic-imaging-reference"
-          }
-        ]
-      },
-      {
-        "path": "performer",
-        "short": "Responsible Diagnostic Service",
-        "dataElements": [
-          {
-            "class": "Provenance",
-            "name": "Author",
-            "path": "uscdiquality.html#data-element-provenance-author"
           }
         ]
       },
@@ -3282,17 +3284,6 @@
             "class": "Diagnostic Imaging",
             "name": "Diagnostic Imaging Report",
             "path": "uscdiquality.html#data-element-diagnostic-imaging-diagnostic-imaging-report"
-          }
-        ]
-      },
-      {
-        "path": "resultsInterpreter",
-        "short": "Primary result interpreter",
-        "dataElements": [
-          {
-            "class": "Provenance",
-            "name": "Author",
-            "path": "uscdiquality.html#data-element-provenance-author"
           }
         ]
       },
@@ -3401,9 +3392,7 @@
           "usCore": {
             "mustSupport": true
           },
-          "usQualityCore": {
-            "uscdiQuality": true
-          }
+          "usQualityCore": {}
         },
         {
           "path": "resultsInterpreter",
@@ -3411,9 +3400,7 @@
           "usCore": {
             "mustSupport": true
           },
-          "usQualityCore": {
-            "uscdiQuality": true
-          }
+          "usQualityCore": {}
         },
         {
           "path": "result",
@@ -3675,6 +3662,11 @@
         "path": "type",
         "short": "Specific type of encounter",
         "dataElements": [
+          {
+            "class": "Encounter Information",
+            "name": "Encounter Priority",
+            "path": "uscdiquality.html#data-element-encounter-information-encounter-priority"
+          },
           {
             "class": "Encounter Information",
             "name": "Encounter Type",
@@ -4054,17 +4046,6 @@
             "path": "uscdiquality.html#data-element-goals-and-preferences-sdoh-goals"
           }
         ]
-      },
-      {
-        "path": "expressedBy",
-        "short": "Who's responsible for creating Goal?",
-        "dataElements": [
-          {
-            "class": "Provenance",
-            "name": "Author",
-            "path": "uscdiquality.html#data-element-provenance-author"
-          }
-        ]
       }
     ],
     "usCore": {
@@ -4135,9 +4116,7 @@
           "usCore": {
             "mustSupport": true
           },
-          "usQualityCore": {
-            "uscdiQuality": true
-          }
+          "usQualityCore": {}
         }
       ]
     },
@@ -4317,17 +4296,6 @@
         ]
       },
       {
-        "path": "performer.actor",
-        "short": "Individual or organization who was performing",
-        "dataElements": [
-          {
-            "class": "Provenance",
-            "name": "Author",
-            "path": "uscdiquality.html#data-element-provenance-author"
-          }
-        ]
-      },
-      {
         "path": "primarySource",
         "short": "Indicates context the data was recorded in",
         "dataElements": [
@@ -4342,6 +4310,11 @@
         "path": "status",
         "short": "completed | not-done | entered-in-error",
         "dataElements": [
+          {
+            "class": "Healthcare Information Attributes",
+            "name": "Order Status",
+            "path": "uscdiquality.html#data-element-healthcare-information-attributes-order-status"
+          },
           {
             "class": "Immunizations",
             "name": "Immunization Status",
@@ -4475,9 +4448,7 @@
           "usCore": {
             "mustSupport": true
           },
-          "usQualityCore": {
-            "uscdiQuality": true
-          }
+          "usQualityCore": {}
         },
         {
           "path": "protocolApplied.doseNumber[x]",
@@ -5371,6 +5342,11 @@
         "short": "in-progress | not-done | on-hold | completed | entered-in-error | stopped | unknown",
         "dataElements": [
           {
+            "class": "Healthcare Information Attributes",
+            "name": "Order Status",
+            "path": "uscdiquality.html#data-element-healthcare-information-attributes-order-status"
+          },
+          {
             "class": "Medications",
             "name": "Medication Administration",
             "path": "uscdiquality.html#data-element-medications-medication-administration"
@@ -6088,24 +6064,13 @@
         ]
       },
       {
-        "path": "performer.actor",
-        "short": "Individual who was performing",
-        "dataElements": [
-          {
-            "class": "Provenance",
-            "name": "Author",
-            "path": "uscdiquality.html#data-element-provenance-author"
-          }
-        ]
-      },
-      {
         "path": "quantity",
         "short": "Amount dispensed",
         "dataElements": [
           {
             "class": "Medications",
-            "name": "Medication Quantity",
-            "path": "uscdiquality.html#data-element-medications-medication-quantity"
+            "name": "Medication Dispense Quantity",
+            "path": "uscdiquality.html#data-element-medications-medication-dispense-quantity"
           }
         ]
       },
@@ -6113,6 +6078,11 @@
         "path": "status",
         "short": "preparation | in-progress | cancelled | on-hold | completed | entered-in-error | stopped | declined | unknown",
         "dataElements": [
+          {
+            "class": "Healthcare Information Attributes",
+            "name": "Order Status",
+            "path": "uscdiquality.html#data-element-healthcare-information-attributes-order-status"
+          },
           {
             "class": "Medications",
             "name": "Dispense Status",
@@ -6184,9 +6154,7 @@
           "usCore": {
             "mustSupport": true
           },
-          "usQualityCore": {
-            "uscdiQuality": true
-          }
+          "usQualityCore": {}
         },
         {
           "path": "authorizingPrescription",
@@ -6759,8 +6727,8 @@
         "dataElements": [
           {
             "class": "Medications",
-            "name": "Medication Quantity",
-            "path": "uscdiquality.html#data-element-medications-medication-quantity"
+            "name": "Medication Dispense Quantity",
+            "path": "uscdiquality.html#data-element-medications-medication-dispense-quantity"
           }
         ]
       },
@@ -7531,8 +7499,8 @@
           },
           {
             "class": "Medications",
-            "name": "Medication Quantity",
-            "path": "uscdiquality.html#data-element-medications-medication-quantity"
+            "name": "Medication Dispense Quantity",
+            "path": "uscdiquality.html#data-element-medications-medication-dispense-quantity"
           }
         ]
       },
@@ -7564,8 +7532,8 @@
         "dataElements": [
           {
             "class": "Medications",
-            "name": "Medication Quantity",
-            "path": "uscdiquality.html#data-element-medications-medication-quantity"
+            "name": "Medication Dispense Quantity",
+            "path": "uscdiquality.html#data-element-medications-medication-dispense-quantity"
           }
         ]
       },
@@ -7827,31 +7795,14 @@
         ]
       },
       {
-        "path": "reported[x]:reportedReference",
-        "short": "Reported rather than primary record",
-        "dataElements": [
-          {
-            "class": "Provenance",
-            "name": "Author",
-            "path": "uscdiquality.html#data-element-provenance-author"
-          }
-        ]
-      },
-      {
-        "path": "requester",
-        "short": "Who/What requested the Request",
-        "dataElements": [
-          {
-            "class": "Provenance",
-            "name": "Author",
-            "path": "uscdiquality.html#data-element-provenance-author"
-          }
-        ]
-      },
-      {
         "path": "status",
         "short": "active | on-hold | cancelled | completed | entered-in-error | stopped | draft | unknown",
         "dataElements": [
+          {
+            "class": "Healthcare Information Attributes",
+            "name": "Order Status",
+            "path": "uscdiquality.html#data-element-healthcare-information-attributes-order-status"
+          },
           {
             "class": "Orders",
             "name": "Medication Order",
@@ -7933,14 +7884,6 @@
           "usQualityCore": {}
         },
         {
-          "path": "reported[x]:reportedReference",
-          "fhir": {},
-          "usCore": {},
-          "usQualityCore": {
-            "uscdiQuality": true
-          }
-        },
-        {
           "path": "medication[x]",
           "fhir": {
             "mandatory": true
@@ -7994,9 +7937,7 @@
           "usCore": {
             "mustSupport": true
           },
-          "usQualityCore": {
-            "uscdiQuality": true
-          }
+          "usQualityCore": {}
         },
         {
           "path": "reasonCode",
@@ -8264,8 +8205,8 @@
           },
           {
             "class": "Medications",
-            "name": "Medication Quantity",
-            "path": "uscdiquality.html#data-element-medications-medication-quantity"
+            "name": "Medication Dispense Quantity",
+            "path": "uscdiquality.html#data-element-medications-medication-dispense-quantity"
           }
         ]
       },
@@ -8297,8 +8238,8 @@
         "dataElements": [
           {
             "class": "Medications",
-            "name": "Medication Quantity",
-            "path": "uscdiquality.html#data-element-medications-medication-quantity"
+            "name": "Medication Dispense Quantity",
+            "path": "uscdiquality.html#data-element-medications-medication-dispense-quantity"
           }
         ]
       },
@@ -9246,13 +9187,13 @@
         ]
       },
       {
-        "path": "performer",
-        "short": "Who is responsible for the observation",
+        "path": "effective[x]",
+        "short": "Clinically relevant time/time-period for observation",
         "dataElements": [
           {
-            "class": "Provenance",
-            "name": "Author",
-            "path": "uscdiquality.html#data-element-provenance-author"
+            "class": "Diagnostic Imaging",
+            "name": "Diagnostic Imaging Date and Time",
+            "path": "uscdiquality.html#data-element-diagnostic-imaging-diagnostic-imaging-date-and-time"
           }
         ]
       },
@@ -9354,7 +9295,9 @@
           "usCore": {
             "mustSupport": true
           },
-          "usQualityCore": {}
+          "usQualityCore": {
+            "uscdiQuality": true
+          }
         },
         {
           "path": "performer",
@@ -9362,9 +9305,7 @@
           "usCore": {
             "mustSupport": true
           },
-          "usQualityCore": {
-            "uscdiQuality": true
-          }
+          "usQualityCore": {}
         },
         {
           "path": "value[x]",
@@ -9525,20 +9466,9 @@
         "short": "Date/Time this version was made available",
         "dataElements": [
           {
-            "class": "Laboratory",
-            "name": "Laboratory Result Report Date and Time",
-            "path": "uscdiquality.html#data-element-laboratory-laboratory-result-report-date-and-time"
-          }
-        ]
-      },
-      {
-        "path": "performer",
-        "short": "Who is responsible for the observation",
-        "dataElements": [
-          {
-            "class": "Provenance",
-            "name": "Author",
-            "path": "uscdiquality.html#data-element-provenance-author"
+            "class": "Healthcare Information Attributes",
+            "name": "Diagnostic Report Date and Time",
+            "path": "uscdiquality.html#data-element-healthcare-information-attributes-diagnostic-report-date-and-time"
           }
         ]
       },
@@ -9581,6 +9511,11 @@
             "class": "Laboratory",
             "name": "Specimen Collection Date and Time",
             "path": "uscdiquality.html#data-element-laboratory-specimen-collection-date-and-time"
+          },
+          {
+            "class": "Laboratory",
+            "name": "Specimen Collection Method",
+            "path": "uscdiquality.html#data-element-laboratory-specimen-collection-method"
           }
         ]
       },
@@ -9729,9 +9664,7 @@
           "usCore": {
             "mustSupport": true
           },
-          "usQualityCore": {
-            "uscdiQuality": true
-          }
+          "usQualityCore": {}
         },
         {
           "path": "value[x]",
@@ -9888,6 +9821,11 @@
           },
           {
             "class": "Health Status Assessments",
+            "name": "Nutrition Assessment",
+            "path": "uscdiquality.html#data-element-health-status-assessments-nutrition-assessment"
+          },
+          {
+            "class": "Health Status Assessments",
             "name": "Physical Activity",
             "path": "uscdiquality.html#data-element-health-status-assessments-physical-activity"
           },
@@ -9926,6 +9864,11 @@
             "class": "Health Status Assessments",
             "name": "Mental/Cognitive Status",
             "path": "uscdiquality.html#data-element-health-status-assessments-mental-cognitive-status"
+          },
+          {
+            "class": "Health Status Assessments",
+            "name": "Nutrition Assessment",
+            "path": "uscdiquality.html#data-element-health-status-assessments-nutrition-assessment"
           },
           {
             "class": "Health Status Assessments",
@@ -9975,6 +9918,11 @@
           },
           {
             "class": "Health Status Assessments",
+            "name": "Nutrition Assessment",
+            "path": "uscdiquality.html#data-element-health-status-assessments-nutrition-assessment"
+          },
+          {
+            "class": "Health Status Assessments",
             "name": "Physical Activity",
             "path": "uscdiquality.html#data-element-health-status-assessments-physical-activity"
           },
@@ -9987,17 +9935,6 @@
             "class": "Health Status Assessments",
             "name": "Substance Use",
             "path": "uscdiquality.html#data-element-health-status-assessments-substance-use"
-          }
-        ]
-      },
-      {
-        "path": "performer",
-        "short": "Who is responsible for the observation",
-        "dataElements": [
-          {
-            "class": "Provenance",
-            "name": "Author",
-            "path": "uscdiquality.html#data-element-provenance-author"
           }
         ]
       },
@@ -10024,6 +9961,11 @@
             "class": "Health Status Assessments",
             "name": "Mental/Cognitive Status",
             "path": "uscdiquality.html#data-element-health-status-assessments-mental-cognitive-status"
+          },
+          {
+            "class": "Health Status Assessments",
+            "name": "Nutrition Assessment",
+            "path": "uscdiquality.html#data-element-health-status-assessments-nutrition-assessment"
           },
           {
             "class": "Health Status Assessments",
@@ -10065,6 +10007,11 @@
             "class": "Health Status Assessments",
             "name": "Mental/Cognitive Status",
             "path": "uscdiquality.html#data-element-health-status-assessments-mental-cognitive-status"
+          },
+          {
+            "class": "Health Status Assessments",
+            "name": "Nutrition Assessment",
+            "path": "uscdiquality.html#data-element-health-status-assessments-nutrition-assessment"
           },
           {
             "class": "Health Status Assessments",
@@ -10172,9 +10119,7 @@
           "usCore": {
             "mustSupport": true
           },
-          "usQualityCore": {
-            "uscdiQuality": true
-          }
+          "usQualityCore": {}
         },
         {
           "path": "value[x]",
@@ -12134,17 +12079,6 @@
         ]
       },
       {
-        "path": "performer.actor",
-        "short": "𝗔𝗗𝗗𝗜𝗧𝗜𝗢𝗡𝗔𝗟 𝗨𝗦𝗖𝗗𝗜: The reference to the practitioner",
-        "dataElements": [
-          {
-            "class": "Provenance",
-            "name": "Author",
-            "path": "uscdiquality.html#data-element-provenance-author"
-          }
-        ]
-      },
-      {
         "path": "reasonCode",
         "short": "Coded reason procedure performed",
         "dataElements": [
@@ -12180,6 +12114,11 @@
         "path": "status",
         "short": "preparation | in-progress | not-done | on-hold | stopped | completed | entered-in-error | unknown",
         "dataElements": [
+          {
+            "class": "Healthcare Information Attributes",
+            "name": "Order Status",
+            "path": "uscdiquality.html#data-element-healthcare-information-attributes-order-status"
+          },
           {
             "class": "Procedures",
             "name": "Procedure Status",
@@ -12312,9 +12251,7 @@
           "usCore": {
             "uscdi": true
           },
-          "usQualityCore": {
-            "uscdiQuality": true
-          }
+          "usQualityCore": {}
         },
         {
           "path": "reasonCode",
@@ -12394,6 +12331,17 @@
   "us-quality-core-proceduredone": {
     "title": "US Quality Core Procedure Done",
     "uscdiQualityElements": [
+      {
+        "path": "asserter",
+        "short": "Person who asserts this procedure",
+        "dataElements": [
+          {
+            "class": "Provenance",
+            "name": "Author",
+            "path": "uscdiquality.html#data-element-provenance-author"
+          }
+        ]
+      },
       {
         "path": "code",
         "short": "What procedure",
@@ -12606,6 +12554,14 @@
           }
         },
         {
+          "path": "asserter",
+          "fhir": {},
+          "usCore": {},
+          "usQualityCore": {
+            "uscdiQuality": true
+          }
+        },
+        {
           "path": "performer",
           "fhir": {},
           "usCore": {
@@ -12703,6 +12659,17 @@
   "us-quality-core-procedurenotdone": {
     "title": "US Quality Core Procedure Not Done",
     "uscdiQualityElements": [
+      {
+        "path": "asserter",
+        "short": "Person who asserts this procedure",
+        "dataElements": [
+          {
+            "class": "Provenance",
+            "name": "Author",
+            "path": "uscdiquality.html#data-element-provenance-author"
+          }
+        ]
+      },
       {
         "path": "code",
         "short": "What procedure",
@@ -12925,6 +12892,14 @@
           }
         },
         {
+          "path": "asserter",
+          "fhir": {},
+          "usCore": {},
+          "usQualityCore": {
+            "uscdiQuality": true
+          }
+        },
+        {
           "path": "performer",
           "fhir": {},
           "usCore": {
@@ -13023,17 +12998,6 @@
     "title": "US Quality Core QuestionnaireResponse",
     "uscdiQualityElements": [
       {
-        "path": "author",
-        "short": "Person who received and recorded the answers",
-        "dataElements": [
-          {
-            "class": "Provenance",
-            "name": "Author",
-            "path": "uscdiquality.html#data-element-provenance-author"
-          }
-        ]
-      },
-      {
         "path": "authored",
         "short": "Date the answers were gathered",
         "dataElements": [
@@ -13056,6 +13020,11 @@
             "class": "Health Status Assessments",
             "name": "Mental/Cognitive Status",
             "path": "uscdiquality.html#data-element-health-status-assessments-mental-cognitive-status"
+          },
+          {
+            "class": "Health Status Assessments",
+            "name": "Nutrition Assessment",
+            "path": "uscdiquality.html#data-element-health-status-assessments-nutrition-assessment"
           },
           {
             "class": "Health Status Assessments",
@@ -13100,6 +13069,11 @@
           },
           {
             "class": "Health Status Assessments",
+            "name": "Nutrition Assessment",
+            "path": "uscdiquality.html#data-element-health-status-assessments-nutrition-assessment"
+          },
+          {
+            "class": "Health Status Assessments",
             "name": "Physical Activity",
             "path": "uscdiquality.html#data-element-health-status-assessments-physical-activity"
           },
@@ -13141,6 +13115,11 @@
           },
           {
             "class": "Health Status Assessments",
+            "name": "Nutrition Assessment",
+            "path": "uscdiquality.html#data-element-health-status-assessments-nutrition-assessment"
+          },
+          {
+            "class": "Health Status Assessments",
             "name": "Physical Activity",
             "path": "uscdiquality.html#data-element-health-status-assessments-physical-activity"
           },
@@ -13179,6 +13158,11 @@
             "class": "Health Status Assessments",
             "name": "Mental/Cognitive Status",
             "path": "uscdiquality.html#data-element-health-status-assessments-mental-cognitive-status"
+          },
+          {
+            "class": "Health Status Assessments",
+            "name": "Nutrition Assessment",
+            "path": "uscdiquality.html#data-element-health-status-assessments-nutrition-assessment"
           },
           {
             "class": "Health Status Assessments",
@@ -13307,9 +13291,7 @@
           "usCore": {
             "mustSupport": true
           },
-          "usQualityCore": {
-            "uscdiQuality": true
-          }
+          "usQualityCore": {}
         },
         {
           "path": "source.extension:r5Source.url",
@@ -14231,20 +14213,14 @@
         ]
       },
       {
-        "path": "requester",
-        "short": "Who/what is requesting service",
-        "dataElements": [
-          {
-            "class": "Provenance",
-            "name": "Author",
-            "path": "uscdiquality.html#data-element-provenance-author"
-          }
-        ]
-      },
-      {
         "path": "status",
         "short": "draft | active | on-hold | revoked | completed | entered-in-error | unknown",
         "dataElements": [
+          {
+            "class": "Healthcare Information Attributes",
+            "name": "Order Status",
+            "path": "uscdiquality.html#data-element-healthcare-information-attributes-order-status"
+          },
           {
             "class": "Orders",
             "name": "Clinical Test Order",
@@ -14396,9 +14372,7 @@
           "usCore": {
             "mustSupport": true
           },
-          "usQualityCore": {
-            "uscdiQuality": true
-          }
+          "usQualityCore": {}
         },
         {
           "path": "reasonCode",
@@ -14992,6 +14966,11 @@
           },
           {
             "class": "Health Status Assessments",
+            "name": "Nutrition Assessment",
+            "path": "uscdiquality.html#data-element-health-status-assessments-nutrition-assessment"
+          },
+          {
+            "class": "Health Status Assessments",
             "name": "Physical Activity",
             "path": "uscdiquality.html#data-element-health-status-assessments-physical-activity"
           },
@@ -15033,6 +15012,11 @@
           },
           {
             "class": "Health Status Assessments",
+            "name": "Nutrition Assessment",
+            "path": "uscdiquality.html#data-element-health-status-assessments-nutrition-assessment"
+          },
+          {
+            "class": "Health Status Assessments",
             "name": "Physical Activity",
             "path": "uscdiquality.html#data-element-health-status-assessments-physical-activity"
           },
@@ -15071,6 +15055,11 @@
             "class": "Health Status Assessments",
             "name": "Mental/Cognitive Status",
             "path": "uscdiquality.html#data-element-health-status-assessments-mental-cognitive-status"
+          },
+          {
+            "class": "Health Status Assessments",
+            "name": "Nutrition Assessment",
+            "path": "uscdiquality.html#data-element-health-status-assessments-nutrition-assessment"
           },
           {
             "class": "Health Status Assessments",
@@ -15180,6 +15169,11 @@
           },
           {
             "class": "Health Status Assessments",
+            "name": "Nutrition Assessment",
+            "path": "uscdiquality.html#data-element-health-status-assessments-nutrition-assessment"
+          },
+          {
+            "class": "Health Status Assessments",
             "name": "Physical Activity",
             "path": "uscdiquality.html#data-element-health-status-assessments-physical-activity"
           },
@@ -15192,17 +15186,6 @@
             "class": "Health Status Assessments",
             "name": "Substance Use",
             "path": "uscdiquality.html#data-element-health-status-assessments-substance-use"
-          }
-        ]
-      },
-      {
-        "path": "performer",
-        "short": "Who is responsible for the observation",
-        "dataElements": [
-          {
-            "class": "Provenance",
-            "name": "Author",
-            "path": "uscdiquality.html#data-element-provenance-author"
           }
         ]
       },
@@ -15229,6 +15212,11 @@
             "class": "Health Status Assessments",
             "name": "Mental/Cognitive Status",
             "path": "uscdiquality.html#data-element-health-status-assessments-mental-cognitive-status"
+          },
+          {
+            "class": "Health Status Assessments",
+            "name": "Nutrition Assessment",
+            "path": "uscdiquality.html#data-element-health-status-assessments-nutrition-assessment"
           },
           {
             "class": "Health Status Assessments",
@@ -15270,6 +15258,11 @@
             "class": "Health Status Assessments",
             "name": "Mental/Cognitive Status",
             "path": "uscdiquality.html#data-element-health-status-assessments-mental-cognitive-status"
+          },
+          {
+            "class": "Health Status Assessments",
+            "name": "Nutrition Assessment",
+            "path": "uscdiquality.html#data-element-health-status-assessments-nutrition-assessment"
           },
           {
             "class": "Health Status Assessments",
@@ -15431,9 +15424,7 @@
           "usCore": {
             "mustSupport": true
           },
-          "usQualityCore": {
-            "uscdiQuality": true
-          }
+          "usQualityCore": {}
         },
         {
           "path": "value[x]",
@@ -15539,9 +15530,9 @@
         "short": "Request fulfilled by this task",
         "dataElements": [
           {
-            "class": "Task",
-            "name": "Task Code",
-            "path": "uscdiquality.html#data-element-task-task-code"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       },
@@ -15550,9 +15541,9 @@
         "short": "Task Type",
         "dataElements": [
           {
-            "class": "Task",
-            "name": "Task Code",
-            "path": "uscdiquality.html#data-element-task-task-code"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       },
@@ -15561,9 +15552,9 @@
         "short": "Start and end time of execution",
         "dataElements": [
           {
-            "class": "Task",
-            "name": "Task Code",
-            "path": "uscdiquality.html#data-element-task-task-code"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       },
@@ -15572,9 +15563,9 @@
         "short": "What task is acting on",
         "dataElements": [
           {
-            "class": "Task",
-            "name": "Task Code",
-            "path": "uscdiquality.html#data-element-task-task-code"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       },
@@ -15583,9 +15574,9 @@
         "short": "Beneficiary of the Task",
         "dataElements": [
           {
-            "class": "Task",
-            "name": "Task Code",
-            "path": "uscdiquality.html#data-element-task-task-code"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       },
@@ -15594,9 +15585,9 @@
         "short": "Why task is needed",
         "dataElements": [
           {
-            "class": "Task",
-            "name": "Task Status",
-            "path": "uscdiquality.html#data-element-task-task-status"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       },
@@ -15616,9 +15607,14 @@
         "short": "draft | requested | received | accepted | rejected | ready | cancelled | in-progress | on-hold | failed | completed | entered-in-error",
         "dataElements": [
           {
-            "class": "Task",
-            "name": "Task Status",
-            "path": "uscdiquality.html#data-element-task-task-status"
+            "class": "Healthcare Information Attributes",
+            "name": "Order Status",
+            "path": "uscdiquality.html#data-element-healthcare-information-attributes-order-status"
+          },
+          {
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       },
@@ -15627,9 +15623,9 @@
         "short": "Reason for current status",
         "dataElements": [
           {
-            "class": "Task",
-            "name": "Task Status",
-            "path": "uscdiquality.html#data-element-task-task-status"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       }
@@ -15790,9 +15786,9 @@
         "short": "Request fulfilled by this task",
         "dataElements": [
           {
-            "class": "Task",
-            "name": "Task Code",
-            "path": "uscdiquality.html#data-element-task-task-code"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       },
@@ -15801,9 +15797,9 @@
         "short": "Task Type",
         "dataElements": [
           {
-            "class": "Task",
-            "name": "Task Code",
-            "path": "uscdiquality.html#data-element-task-task-code"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       },
@@ -15812,9 +15808,9 @@
         "short": "Start and end time of execution",
         "dataElements": [
           {
-            "class": "Task",
-            "name": "Task Code",
-            "path": "uscdiquality.html#data-element-task-task-code"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       },
@@ -15823,9 +15819,9 @@
         "short": "What task is acting on",
         "dataElements": [
           {
-            "class": "Task",
-            "name": "Task Code",
-            "path": "uscdiquality.html#data-element-task-task-code"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       },
@@ -15834,9 +15830,9 @@
         "short": "Beneficiary of the Task",
         "dataElements": [
           {
-            "class": "Task",
-            "name": "Task Code",
-            "path": "uscdiquality.html#data-element-task-task-code"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       },
@@ -15845,9 +15841,9 @@
         "short": "Why task is needed",
         "dataElements": [
           {
-            "class": "Task",
-            "name": "Task Status",
-            "path": "uscdiquality.html#data-element-task-task-status"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       },
@@ -15867,9 +15863,9 @@
         "short": "draft | requested | received | accepted | ready | in-progress | on-hold | completed",
         "dataElements": [
           {
-            "class": "Task",
-            "name": "Task Status",
-            "path": "uscdiquality.html#data-element-task-task-status"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       },
@@ -15878,9 +15874,9 @@
         "short": "Reason for current status",
         "dataElements": [
           {
-            "class": "Task",
-            "name": "Task Status",
-            "path": "uscdiquality.html#data-element-task-task-status"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       }
@@ -16042,9 +16038,9 @@
         "short": "Request fulfilled by this task",
         "dataElements": [
           {
-            "class": "Task",
-            "name": "Task Code",
-            "path": "uscdiquality.html#data-element-task-task-code"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       },
@@ -16058,9 +16054,9 @@
             "path": "uscdiquality.html#data-element-healthcare-information-attributes-reason-not-performed"
           },
           {
-            "class": "Task",
-            "name": "Task Code",
-            "path": "uscdiquality.html#data-element-task-task-code"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       },
@@ -16080,9 +16076,9 @@
         "short": "The time action first taken meets expectation of the rejected use case.",
         "dataElements": [
           {
-            "class": "Task",
-            "name": "Task Code",
-            "path": "uscdiquality.html#data-element-task-task-code"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       },
@@ -16091,9 +16087,9 @@
         "short": "What task is acting on",
         "dataElements": [
           {
-            "class": "Task",
-            "name": "Task Code",
-            "path": "uscdiquality.html#data-element-task-task-code"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       },
@@ -16102,9 +16098,9 @@
         "short": "Beneficiary of the Task",
         "dataElements": [
           {
-            "class": "Task",
-            "name": "Task Code",
-            "path": "uscdiquality.html#data-element-task-task-code"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       },
@@ -16113,9 +16109,9 @@
         "short": "Why task is needed",
         "dataElements": [
           {
-            "class": "Task",
-            "name": "Task Status",
-            "path": "uscdiquality.html#data-element-task-task-status"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       },
@@ -16140,9 +16136,9 @@
             "path": "uscdiquality.html#data-element-healthcare-information-attributes-reason-not-performed"
           },
           {
-            "class": "Task",
-            "name": "Task Status",
-            "path": "uscdiquality.html#data-element-task-task-status"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       },
@@ -16156,9 +16152,9 @@
             "path": "uscdiquality.html#data-element-healthcare-information-attributes-reason-not-performed"
           },
           {
-            "class": "Task",
-            "name": "Task Status",
-            "path": "uscdiquality.html#data-element-task-task-status"
+            "class": "Workflow",
+            "name": "Task",
+            "path": "uscdiquality.html#data-element-workflow-task"
           }
         ]
       }
