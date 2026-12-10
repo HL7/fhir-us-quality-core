@@ -2,7 +2,7 @@
   {
     "class": "Adverse Events",
     "name": "Adverse Event Condition",
-    "description": "Change to patient condition that could be an unintended effect of clinical interventions. Examples include but are not limited to rash, fracture, fever, etc.",
+    "description": "Change to patient condition that could be an unintended effect of clinical interventions. Examples include but are not limited to rash, fever, etc.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -639,7 +639,7 @@
   {
     "class": "Clinical Tests",
     "name": "Clinical Test Status",
-    "description": "The completion status of a clinical test at the level of a single observation.",
+    "description": "State of a clinical test.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -757,7 +757,7 @@
   {
     "class": "Diagnostic Imaging",
     "name": "Diagnostic Imaging Reference",
-    "description": "The technical details of the retrieval access path to indicate network services that can be used to access DICOM studies, series, or instances content and metadata (e.g., a DICOMweb server endpoint providing QIDO-RS, WADO-RS, or WADO-URI).",
+    "description": "Information that can be used to access a diagnostic imaging study. Examples include but are not limited to imaging study endpoint weblink, unique identifiers, and contextual information needed to retrieve a diagnostic imaging study.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -808,7 +808,7 @@
   {
     "class": "Diagnostic Imaging",
     "name": "Diagnostic Imaging Status",
-    "description": "The current status of the imaging study- registered, available, cancelled, entered-in-error, or unknown.",
+    "description": "State of an imaging study. Examples include but are not limited to registered, available, canceled, and entered-in-error.​",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -1074,7 +1074,7 @@
   {
     "class": "Encounter Information",
     "name": "Present on Admission",
-    "description": "An indicator of whether a patient's condition or diagnosis was known to be present at the time of admission.",
+    "description": "Indication of whether a patient's condition or diagnosis was known to be present at the time of admission.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -1377,7 +1377,7 @@
   {
     "class": "Health Insurance Information",
     "name": "Health Insurance Beneficiary",
-    "description": "The party who benefits from the health insurance coverage.",
+    "description": "Party who benefits from the health insurance coverage.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -1399,7 +1399,7 @@
   {
     "class": "Health Insurance Information",
     "name": "Health Insurance Coverage Period",
-    "description": "The time frame in which the policy is in force.",
+    "description": "Time frame in which the policy is in force.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -2018,7 +2018,7 @@
   {
     "class": "Healthcare Information Attributes",
     "name": "Reason Not Performed",
-    "description": "Explanation or justification provided when an order or practice guideline is not carried out. Usage note: Should be included with a procedure, immunization, and medication.",
+    "description": "Explanation or justification provided when a planned care activity or practice guideline is not carried out. Usage note: Include with at least procedure, immunization, and medication.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -2111,7 +2111,7 @@
   {
     "class": "Immunizations",
     "name": "Immunization Record Source",
-    "description": "Immunization event information source. Examples include but are not limited to facility administering the immunization and an external record.",
+    "description": "Indicator that the information source is responsible for the administration of the vaccine. Examples include but are not limited to organization responsible for administering the immunization and an external record.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -2141,7 +2141,7 @@
   {
     "class": "Immunizations",
     "name": "Immunization Status",
-    "description": "State of an immunization event.",
+    "description": "State of an immunization event. Examples include but are not limited to completed, entered in error, and not done.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -2225,7 +2225,7 @@
   {
     "class": "Immunizations",
     "name": "Vaccination Administration Date and Time",
-    "description": "The date and time the vaccination event occurred.",
+    "description": "Date and time the vaccination event occurred.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -2531,7 +2531,7 @@
   {
     "class": "Laboratory",
     "name": "Specimen Collection Date and Time",
-    "description": "Date and time the test sample was collected.",
+    "description": "Date and time when the specimen was obtained.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -2861,7 +2861,7 @@
   {
     "class": "Medications",
     "name": "Medication Administration",
-    "description": "Information about the event of a patient consuming or otherwise being given a medication. Examples include but are not limited to swallowing a tablet, administering an injection, and a long running infusion.",
+    "description": "Information about the event of a patient consuming or otherwise being given a medication. Examples include but are not limited to date and time a patient ingested a tablet and who administered an injection.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -3126,7 +3126,7 @@
   {
     "class": "Medications",
     "name": "Date and Time Medication Administered",
-    "description": "A specific date/time or interval of time during which the administration took place (or did not take place, when the 'notGiven' attribute is true).",
+    "description": "Date and time or interval of time during which an administration took place. Usage note: This may be valued with the planned administration date and time if the notGiven element is true.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -3160,7 +3160,7 @@
   {
     "class": "Medications",
     "name": "Date and Time Medication Prescribed",
-    "description": "The date when the prescription was initially written or authored.",
+    "description": "Date and time when a prescription was authored.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -3188,7 +3188,7 @@
   {
     "class": "Newborn's Delivery Information",
     "name": "Birth Outcome",
-    "description": "The clinical status and health indicators of the newborn including clinical event during labor, delivery, and the immediate post-partum period.",
+    "description": "Clinical status and health indicators of the newborn including clinical event during labor, delivery, and the immediate post‑partum period.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -3234,7 +3234,7 @@
   {
     "class": "Newborn's Delivery Information",
     "name": "Gestational Age at Delivery",
-    "description": "Gestational age at delivery refers to how far along the pregnancy is at delivery, generally expressed as a combination of weeks and days.",
+    "description": "Length of time a fetus developed in the womb.​",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -3257,7 +3257,7 @@
   {
     "class": "Newborn's Delivery Information",
     "name": "Birth Date and Time",
-    "description": "The recorded date time of birth of the newborn documented in the fetal record.",
+    "description": "Known or estimated date and time of the patient's birth.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -3528,7 +3528,7 @@
   {
     "class": "Orders",
     "name": "Nutrition Order",
-    "description": "A provider-authored request for nutrition support such as therapeutic diets, enteral feedings, parenteral nutrition, or oral nutritional supplements.",
+    "description": "Provider-authored request for therapeutic diet, nutrition support, and nutrition to promote and maintain health. Examples include but are not limited to nothing by mouth (NPO), cardiac diet, Mediterranean diet, low fermentable oligosaccharides, disaccharides, monosaccharides, and polyols (FODMAP) diet, whole food diet, clear liquid diet, enteral nutrition, and nutritional supplement.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -3901,7 +3901,7 @@
   {
     "class": "Patient Demographics/Information",
     "name": "Patient Identifier",
-    "description": "An identifier for the patient.",
+    "description": "Sequence of characters assigned by an organization to refer to a patient. Examples include but are not limited to Medical Record Number.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -4160,7 +4160,7 @@
   {
     "class": "Pregnancy Information",
     "name": "Delivery Procedures",
-    "description": "The method by which a baby is delivered (e.g., vaginal delivery, cesarean section).",
+    "description": "Method by which a newborn is delivered. Examples include but are not limited to vaginal delivery and cesarean section.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -4211,7 +4211,7 @@
   {
     "class": "Pregnancy Information",
     "name": "Fetal Presentation",
-    "description": "The anatomical part of the fetus closest to the maternal pelvic inlet at the onset of labor.",
+    "description": "Anatomical part of the fetus closest to the maternal pelvic inlet at the onset of labor.​",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -4280,7 +4280,7 @@
   {
     "class": "Pregnancy Information",
     "name": "Parity",
-    "description": "Parity is defined as the number of pregnancies reaching 20 weeks and 0 days of gestation or beyond, including the present pregnancy",
+    "description": "Number of pregnancies reaching twenty weeks and zero (20 0/7) days of gestation or beyond, including a present pregnancy.​",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -4349,7 +4349,7 @@
   {
     "class": "Pregnancy Information",
     "name": "Term Births",
-    "description": "Number of deliveries that have occurred at 37 0/7 weeks of gestation, or after.",
+    "description": "Number of deliveries that have occurred at thirty-seven weeks and zero (37 0/7) days of gestation or after.​",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -4372,7 +4372,7 @@
   {
     "class": "Pregnancy Information",
     "name": "Delivery Date and Time",
-    "description": "The date and time when the newborn is completely delivered, either by full expulsion from the birth canal or full removal from the uterus, documented in the maternal record.",
+    "description": "Date and time when the newborn is completely delivered. Usage note: This includes vaginal and cesarean delivery.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -4395,7 +4395,7 @@
   {
     "class": "Problems",
     "name": "Condition Status",
-    "description": "Statement of how a diagnosis, problem, or condition presents or manifests in the patient. Examples include but are not limited to active, resolved, recurrence, and remission.",
+    "description": "State of a disease, problem, or condition at a given point in time. Examples include but are not limited to active, resolved, recurrence, and remission.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -4652,7 +4652,7 @@
   {
     "class": "Procedures",
     "name": "Procedure Status",
-    "description": "The status of planned or performed activity.",
+    "description": "Status of planned or performed activity. Examples include but are not limited to in-progress, completed, and not done.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -4689,7 +4689,7 @@
   {
     "class": "Procedures",
     "name": "Procedure Type",
-    "description": "The specific type of medical procedure performed.",
+    "description": "Kind of planned or performed activity.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -5169,7 +5169,7 @@
   {
     "class": "Referrals",
     "name": "Referral Status",
-    "description": "The current state of a referral e.g., draft, active, on-hold, revoked, completed, entered-in-error, unknown.",
+    "description": "State of a referral. Examples include but are not limited to draft, active, on-hold, revoked, completed, entered-in-error, unknown",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -5513,7 +5513,7 @@
   {
     "class": "Vital Signs",
     "name": "Pain Severity",
-    "description": "A patient's self-reported or clinically observed assessment of the intensity of pain, expressed using a standardized scale or measure.",
+    "description": "Patient's self‑reported or clinically observed assessment of the intensity of pain, expressed using a standardized scale or measure.",
     "narrative": {
       "note": null,
       "profileOverride": null
