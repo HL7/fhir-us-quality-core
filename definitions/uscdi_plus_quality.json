@@ -665,9 +665,9 @@
     }
   },
   {
-    "class": "Communications",
-    "name": "Communication Status",
-    "description": "The current state of the communication transition.",
+    "class": "Diagnostic Imaging",
+    "name": "Diagnostic Imaging Date and Time",
+    "description": "Date and time when diagnostic imaging was performed.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -678,77 +678,15 @@
       ],
       "usQualityCore": [
         {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-communication",
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-diagnosticreport-note",
           "elements": [
-            "Communication.status",
-            "Communication.sent"
+            "DiagnosticReport.effective[x]"
           ]
         },
         {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-communicationdone",
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-observation-clinical-result",
           "elements": [
-            "Communication.status",
-            "Communication.sent"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "class": "Communications",
-    "name": "Communication Topic",
-    "description": "Purpose or content of communication.",
-    "narrative": {
-      "note": null,
-      "profileOverride": null
-    },
-    "mappings": {
-      "usCore": [
-
-      ],
-      "usQualityCore": [
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-communication",
-          "elements": [
-            "Communication.category",
-            "Communication.topic",
-            "Communication.topic.extension:codeOptions",
-            "Communication.subject"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-communicationdone",
-          "elements": [
-            "Communication.category",
-            "Communication.topic",
-            "Communication.topic.extension:codeOptions",
-            "Communication.subject"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "class": "Communications",
-    "name": "Reason Not Communicated",
-    "description": "The reason why a communication did not happen.",
-    "narrative": {
-      "note": null,
-      "profileOverride": null
-    },
-    "mappings": {
-      "usCore": [
-
-      ],
-      "usQualityCore": [
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-communicationnotdone",
-          "elements": [
-            "Communication.statusReason",
-            "Communication.status",
-            "Communication.extension:event-recorded",
-            "Communication.topic.extension:codeOptions",
-            "Communication.subject"
+            "Observation.effective[x]"
           ]
         }
       ]
@@ -1000,6 +938,28 @@
           "elements": [
             "Encounter.location",
             "Encounter.location.location"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "class": "Encounter Information",
+    "name": "Encounter Priority",
+    "description": "Circumstances and expected timing of an encounter. For example routine, elective, urgent, emergency.",
+    "narrative": {
+      "note": null,
+      "profileOverride": null
+    },
+    "mappings": {
+      "usCore": [
+
+      ],
+      "usQualityCore": [
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-encounter",
+          "elements": [
+            "Encounter.type"
           ]
         }
       ]
@@ -1820,6 +1780,58 @@
   },
   {
     "class": "Health Status Assessments",
+    "name": "Nutrition Assessment",
+    "description": "Assessment of a person's dietary intake.",
+    "narrative": {
+      "note": null,
+      "profileOverride": null
+    },
+    "mappings": {
+      "usCore": [
+
+      ],
+      "usQualityCore": [
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-simple-observation",
+          "elements": [
+            "Observation.category",
+            "Observation.category:us-core",
+            "Observation.code",
+            "Observation.value[x]",
+            "Observation.status",
+            "Observation.effective[x]"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-observation-screening-assessment",
+          "elements": [
+            "Observation.category",
+            "Observation.code",
+            "Observation.value[x]",
+            "Observation.status",
+            "Observation.effective[x]"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-questionnaireresponse",
+          "elements": [
+            "QuestionnaireResponse.questionnaire",
+            "QuestionnaireResponse.item.answer",
+            "QuestionnaireResponse.item.answer.value[x]",
+            "QuestionnaireResponse.authored"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-condition-problems-health-concerns",
+          "elements": [
+            "Condition.code"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "class": "Health Status Assessments",
     "name": "Physical Activity",
     "description": "Evaluation of a patient's current or usual exercise. Examples include but are not limited to frequency of muscle-strengthening physical activity, days per week with moderate to strenuous physical activity, and minutes per day of moderate to strenuous physical activity.",
     "narrative": {
@@ -2010,6 +2022,126 @@
           "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-condition-problems-health-concerns",
           "elements": [
             "Condition.code"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "class": "Healthcare Information Attributes",
+    "name": "Body Site",
+    "description": "Anatomical location. Usage note: This may include associated anatomical qualifiers such as relative location, directionality, number, plane, and laterality.",
+    "narrative": {
+      "note": null,
+      "profileOverride": null
+    },
+    "mappings": {
+      "usCore": [
+
+      ],
+      "usQualityCore": [
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis",
+          "elements": [
+            "Condition.bodySite"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-condition-problems-health-concerns",
+          "elements": [
+            "Condition.bodySite"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "class": "Healthcare Information Attributes",
+    "name": "Diagnostic Report Date and Time",
+    "description": "Date and time a report containing test results or clinical interpretation was made available to providers.",
+    "narrative": {
+      "note": null,
+      "profileOverride": null
+    },
+    "mappings": {
+      "usCore": [
+
+      ],
+      "usQualityCore": [
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-observation-lab",
+          "elements": [
+            "Observation.issued"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-diagnosticreport-lab",
+          "elements": [
+            "DiagnosticReport.issued"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "class": "Healthcare Information Attributes",
+    "name": "Order Status",
+    "description": "State of a request for a healthcare service or intervention.",
+    "narrative": {
+      "note": null,
+      "profileOverride": null
+    },
+    "mappings": {
+      "usCore": [
+
+      ],
+      "usQualityCore": [
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-devicerequest",
+          "elements": [
+            "DeviceRequest.status"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-immunization",
+          "elements": [
+            "Immunization.status"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-medicationadministration",
+          "elements": [
+            "MedicationAdministration.status"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-medicationdispense",
+          "elements": [
+            "MedicationDispense.status"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-medicationrequest",
+          "elements": [
+            "MedicationRequest.status"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-procedure",
+          "elements": [
+            "Procedure.status"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-servicerequest",
+          "elements": [
+            "ServiceRequest.status"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-task",
+          "elements": [
+            "Task.status"
           ]
         }
       ]
@@ -2502,34 +2634,6 @@
   },
   {
     "class": "Laboratory",
-    "name": "Laboratory Result Report Date and Time",
-    "description": "The date and time when the laboratory result(s) report is made available to inform clinical decision making.",
-    "narrative": {
-      "note": null,
-      "profileOverride": null
-    },
-    "mappings": {
-      "usCore": [
-
-      ],
-      "usQualityCore": [
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-observation-lab",
-          "elements": [
-            "Observation.issued"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-diagnosticreport-lab",
-          "elements": [
-            "DiagnosticReport.issued"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "class": "Laboratory",
     "name": "Specimen Collection Date and Time",
     "description": "Date and time when the specimen was obtained.",
     "narrative": {
@@ -2552,6 +2656,30 @@
           "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-diagnosticreport-lab",
           "elements": [
             "DiagnosticReport.effective[x]"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "class": "Laboratory",
+    "name": "Specimen Collection Method",
+    "description": "Technique or procedure used to obtain a specimen. Examples include but are not limited to venipuncture, swab, biopsy, aspiration, and catheter collection.",
+    "narrative": {
+      "note": null,
+      "profileOverride": null
+    },
+    "mappings": {
+      "usCore": [
+        {
+          "profile": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-specimen|9.0.0"
+        }
+      ],
+      "usQualityCore": [
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-observation-lab",
+          "elements": [
+            "Observation.specimen"
           ]
         }
       ]
@@ -2973,8 +3101,8 @@
   },
   {
     "class": "Medications",
-    "name": "Medication Quantity",
-    "description": "The amount of medication, including the unit of measure, that is prescribed or dispensed.",
+    "name": "Medication Dispense Quantity",
+    "description": "Quantity of medication dispensed and requested to be dispensed. Examples include but are not limited to 480 mL of oral solution dispensed to a patient and 30 tablets ordered to be dispensed by a pharmacy.",
     "narrative": {
       "note": null,
       "profileOverride": null
@@ -4437,7 +4565,8 @@
         {
           "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis",
           "elements": [
-            "Condition.recordedDate"
+            "Condition.recordedDate",
+            "Condition.extension:assertedDate"
           ]
         }
       ]
@@ -4860,7 +4989,7 @@
     "description": "Actor that created or revised the data. Usage note: The actor may be a provider, a patient, a device, an outside medical record, or something else. The source of the information can be used to form assessments about its quality, reliability, trustworthiness, or can indicate where to go to determine the origins of the information.",
     "narrative": {
       "note": null,
-      "profileOverride": "[Individual Provenance](provenance.html)"
+      "profileOverride": null
     },
     "mappings": {
       "usCore": [
@@ -4899,12 +5028,6 @@
           ]
         },
         {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-immunization",
-          "elements": [
-            "Immunization.performer.actor"
-          ]
-        },
-        {
           "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-immunizationdone",
           "elements": [
             "Immunization.performer.actor"
@@ -4935,12 +5058,6 @@
           ]
         },
         {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-medicationdispense",
-          "elements": [
-            "MedicationDispense.performer.actor"
-          ]
-        },
-        {
           "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-medicationdispensedone",
           "elements": [
             "MedicationDispense.performer.actor"
@@ -4950,13 +5067,6 @@
           "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-medicationdispensedeclined",
           "elements": [
             "MedicationDispense.performer.actor"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-medicationrequest",
-          "elements": [
-            "MedicationRequest.requester",
-            "MedicationRequest.reported[x]:reportedReference"
           ]
         },
         {
@@ -4980,27 +5090,17 @@
           ]
         },
         {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-procedure",
-          "elements": [
-            "Procedure.performer.actor"
-          ]
-        },
-        {
           "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-proceduredone",
           "elements": [
+            "Procedure.asserter",
             "Procedure.performer.actor"
           ]
         },
         {
           "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-procedurenotdone",
           "elements": [
+            "Procedure.asserter",
             "Procedure.performer.actor"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-servicerequest",
-          "elements": [
-            "ServiceRequest.requester"
           ]
         },
         {
@@ -5032,79 +5132,6 @@
           "elements": [
             "Task.requester"
           ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-allergyintolerance",
-          "elements": [
-            "AllergyIntolerance.recorder"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-careplan",
-          "elements": [
-            "CarePlan.contributor"
-        ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis",
-          "elements": [
-            "Condition.recorder"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-condition-problems-health-concerns",
-          "elements": [
-            "Condition.recorder"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-diagnosticreport-lab",
-          "elements": [
-            "DiagnosticReport.performer"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-diagnosticreport-note",
-          "elements": [
-            "DiagnosticReport.performer",
-            "DiagnosticReport.resultsInterpreter"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-goal",
-          "elements": [
-            "Goal.expressedBy"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-observation-lab",
-          "elements": [
-            "Observation.performer"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-observation-clinical-result",
-          "elements": [
-            "Observation.performer"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-observation-screening-assessment",
-          "elements": [
-            "Observation.performer"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-simple-observation",
-          "elements": [
-            "Observation.performer"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-questionnaireresponse",
-          "elements": [
-            "QuestionnaireResponse.author"
-          ]
         }
       ]
     }
@@ -5134,7 +5161,7 @@
     "description": "Category of actor that participated in the creation or revision of data. Usage note: The source of the information can be used to form assessments about its quality, reliability, trustworthiness, or can indicate where to go to determine the origins of the information. Examples include but are not limited to provider, patient, family member, and device.",
     "narrative": {
       "note": null,
-      "profileOverride": "[Individual Provenance](provenance.html)"
+      "profileOverride": null
     },
     "mappings": {
       "usCore": [
@@ -5229,92 +5256,6 @@
           "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-servicerequested",
           "elements": [
             "ServiceRequest.authoredOn"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "class": "Task",
-    "name": "Task Code",
-    "description": "Identifies the type of task that is involved.",
-    "narrative": {
-      "note": null,
-      "profileOverride": null
-    },
-    "mappings": {
-      "usCore": [
-
-      ],
-      "usQualityCore": [
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-task",
-          "elements": [
-            "Task.code",
-            "Task.focus",
-            "Task.basedOn",
-            "Task.executionPeriod",
-            "Task.for"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-taskrejected",
-          "elements": [
-            "Task.code",
-            "Task.focus",
-            "Task.basedOn",
-            "Task.executionPeriod",
-            "Task.for"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-taskdone",
-          "elements": [
-            "Task.code",
-            "Task.focus",
-            "Task.basedOn",
-            "Task.executionPeriod",
-            "Task.for"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "class": "Task",
-    "name": "Task Status",
-    "description": "The current status of the task.",
-    "narrative": {
-      "note": null,
-      "profileOverride": null
-    },
-    "mappings": {
-      "usCore": [
-
-      ],
-      "usQualityCore": [
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-task",
-          "elements": [
-            "Task.status",
-            "Task.statusReason",
-            "Task.reasonCode"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-taskrejected",
-          "elements": [
-            "Task.status",
-            "Task.statusReason",
-            "Task.reasonCode"
-          ]
-        },
-        {
-          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-taskdone",
-          "elements": [
-            "Task.status",
-            "Task.statusReason",
-            "Task.reasonCode"
           ]
         }
       ]
@@ -5606,6 +5547,109 @@
       ],
       "usQualityCore": [
 
+      ]
+    }
+  },
+  {
+    "class": "Workflow",
+    "name": "Communication",
+    "description": "An exchange of information between parties to support the delivery, coordination, and management of healthcare.",
+    "narrative": {
+      "note": null,
+      "profileOverride": null
+    },
+    "mappings": {
+      "usCore": [
+
+      ],
+      "usQualityCore": [
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-communication",
+          "elements": [
+            "Communication.status",
+            "Communication.sent",
+            "Communication.category",
+            "Communication.topic",
+            "Communication.topic.extension:codeOptions",
+            "Communication.subject"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-communicationdone",
+          "elements": [
+            "Communication.status",
+            "Communication.sent",
+            "Communication.category",
+            "Communication.topic",
+            "Communication.topic.extension:codeOptions",
+            "Communication.subject"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-communicationnotdone",
+          "elements": [
+            "Communication.status",
+            "Communication.topic.extension:codeOptions",
+            "Communication.subject",
+            "Communication.statusReason",
+            "Communication.extension:event-recorded"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "class": "Workflow",
+    "name": "Task",
+    "description": "Activity supporting healthcare. Usage note: Tasks may represent activities at various stages of execution. Examples include requested, assigned, scheduled, in progress, or completed.",
+    "narrative": {
+      "note": null,
+      "profileOverride": null
+    },
+    "mappings": {
+      "usCore": [
+
+      ],
+      "usQualityCore": [
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-task",
+          "elements": [
+            "Task.code",
+            "Task.focus",
+            "Task.basedOn",
+            "Task.executionPeriod",
+            "Task.for",
+            "Task.status",
+            "Task.statusReason",
+            "Task.reasonCode"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-taskrejected",
+          "elements": [
+            "Task.code",
+            "Task.focus",
+            "Task.basedOn",
+            "Task.executionPeriod",
+            "Task.for",
+            "Task.status",
+            "Task.statusReason",
+            "Task.reasonCode"
+          ]
+        },
+        {
+          "profile": "http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-taskdone",
+          "elements": [
+            "Task.code",
+            "Task.focus",
+            "Task.basedOn",
+            "Task.executionPeriod",
+            "Task.for",
+            "Task.status",
+            "Task.statusReason",
+            "Task.reasonCode"
+          ]
+        }
       ]
     }
   }
