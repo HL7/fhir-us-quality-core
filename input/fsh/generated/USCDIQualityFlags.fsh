@@ -32,8 +32,6 @@ RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreAllergyIntolerance
 * reaction ^short = "(USCDI+ Quality) Adverse Reaction Events linked to exposure to substance"
 * recordedDate ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * recordedDate ^short = "(USCDI+ Quality) Date first version of the resource instance was recorded"
-* recorder ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* recorder ^short = "(USCDI+ Quality) Who recorded the sensitivity"
 
 RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreCarePlan
 * addresses ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
@@ -138,66 +136,22 @@ RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreDiagnosticReportNote
 * effective[x] ^short = "(USCDI+ Quality) Diagnostically relevant time (typically the time of the procedure)"
 * imagingStudy ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * imagingStudy ^short = "(USCDI+ Quality) Reference to full details of imaging associated with the diagnostic report"
-* performer ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* performer ^short = "(USCDI+ Quality) Responsible Diagnostic Service"
 * presentedForm ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * presentedForm ^short = "(USCDI+ Quality) Entire report as issued"
 * result ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * result ^short = "(USCDI+ Quality) Observations"
-* resultsInterpreter ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* resultsInterpreter ^short = "(USCDI+ Quality) Primary result interpreter"
 * status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * status ^short = "(USCDI+ Quality) registered | partial | preliminary | final +"
 
 RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreObservationClinicalResult
 * code ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * code ^short = "(USCDI+ Quality) Clinical Test or Procedure Name"
-* performer ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* performer ^short = "(USCDI+ Quality) Who is responsible for the observation"
+* effective[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* effective[x] ^short = "(USCDI+ Quality) Clinically relevant time/time-period for observation"
 * status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * status ^short = "(USCDI+ Quality) registered | preliminary | final | amended | corrected | cancelled | entered-in-error | unknown"
 * value[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * value[x] ^short = "(USCDI+ Quality) Result Value"
-
-RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreCommunication
-* category ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* category ^short = "(USCDI+ Quality) Message category"
-* sent ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* sent ^short = "(USCDI+ Quality) When sent"
-* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* status ^short = "(USCDI+ Quality) preparation | in-progress | not-done | on-hold | stopped | completed | entered-in-error | unknown"
-* subject ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* subject ^short = "(USCDI+ Quality) Focus of message"
-* topic ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* topic ^short = "(USCDI+ Quality) Description of the purpose/content"
-* topic.extension[codeOptions] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* topic.extension[codeOptions] ^short = "(USCDI+ Quality) Url of a value set of candidate topics"
-
-RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreCommunicationDone
-* category ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* category ^short = "(USCDI+ Quality) Message category"
-* sent ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* sent ^short = "(USCDI+ Quality) When sent"
-* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* status ^short = "(USCDI+ Quality) preparation | in-progress | on-hold | stopped | completed"
-* subject ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* subject ^short = "(USCDI+ Quality) Focus of message"
-* topic ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* topic ^short = "(USCDI+ Quality) Description of the purpose/content"
-* topic.extension[codeOptions] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* topic.extension[codeOptions] ^short = "(USCDI+ Quality) Url of a value set of candidate topics"
-
-RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreCommunicationNotDone
-* extension[event-recorded] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* extension[event-recorded] ^short = "(USCDI+ Quality) Captures the recorded date of the communication"
-* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* status ^short = "(USCDI+ Quality) not-done"
-* statusReason ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* statusReason ^short = "(USCDI+ Quality) Reason for current status"
-* subject ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* subject ^short = "(USCDI+ Quality) Focus of message"
-* topic.extension[codeOptions] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* topic.extension[codeOptions] ^short = "(USCDI+ Quality) Url of a value set of candidate topics"
 
 RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreImagingStudy
 * interpreter ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
@@ -242,16 +196,18 @@ RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreEncounter
 RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreConditionEncounterDiagnosis
 * abatement[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * abatement[x] ^short = "(USCDI+ Quality) When in resolution/remission"
+* bodySite ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* bodySite ^short = "(USCDI+ Quality) Anatomical location, if relevant"
 * code ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * code ^short = "(USCDI+ Quality) Identification of the condition, problem or diagnosis"
 * encounter ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * encounter ^short = "(USCDI+ Quality) Encounter created as part of"
+* extension[assertedDate] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* extension[assertedDate] ^short = "(USCDI+ Quality) Date the condition was first asserted"
 * onset[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * onset[x] ^short = "(USCDI+ Quality) Estimated or actual date, date-time, or age"
 * recordedDate ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * recordedDate ^short = "(USCDI+ Quality) Date record was first recorded"
-* recorder ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* recorder ^short = "(USCDI+ Quality) Who recorded the condition"
 
 RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreLocation
 * address ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
@@ -266,8 +222,6 @@ RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreLocation
 RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreGoal
 * description ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * description ^short = "(USCDI+ Quality) Code or text describing goal"
-* expressedBy ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* expressedBy ^short = "(USCDI+ Quality) Who's responsible for creating Goal?"
 
 RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreCoverage
 * beneficiary ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
@@ -320,8 +274,6 @@ RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreSimpleObservation
 * code ^short = "(USCDI+ Quality) Type of observation (code / type)"
 * effective[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * effective[x] ^short = "(USCDI+ Quality) Clinically relevant time/time-period for observation"
-* performer ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* performer ^short = "(USCDI+ Quality) Who is responsible for the observation"
 * status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * status ^short = "(USCDI+ Quality) registered | preliminary | final | amended | corrected | cancelled | entered-in-error | unknown"
 * value[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
@@ -334,16 +286,12 @@ RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreObservationScreeningAssessmen
 * code ^short = "(USCDI+ Quality) Type of observation (code / type)"
 * effective[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * effective[x] ^short = "(USCDI+ Quality) Clinically relevant time/time-period for observation"
-* performer ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* performer ^short = "(USCDI+ Quality) Who is responsible for the observation"
 * status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * status ^short = "(USCDI+ Quality) registered | preliminary | final | amended | corrected | cancelled | entered-in-error | unknown"
 * value[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * value[x] ^short = "(USCDI+ Quality) Actual result"
 
 RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreQuestionnaireResponse
-* author ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* author ^short = "(USCDI+ Quality) Person who received and recorded the answers"
 * authored ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * authored ^short = "(USCDI+ Quality) Date the answers were gathered"
 * item.answer ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
@@ -356,6 +304,8 @@ RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreQuestionnaireResponse
 RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreConditionProblemsHealthConcerns
 * abatement[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * abatement[x] ^short = "(USCDI+ Quality) When in resolution/remission"
+* bodySite ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* bodySite ^short = "(USCDI+ Quality) Anatomical location, if relevant"
 * category[us-core] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * category[us-core] ^short = "(USCDI+ Quality) problem-list-item | health-concern"
 * clinicalStatus ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
@@ -368,12 +318,234 @@ RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreConditionProblemsHealthConcer
 * onset[x] ^short = "(USCDI+ Quality) Estimated or actual date, date-time, or age"
 * recordedDate ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * recordedDate ^short = "(USCDI+ Quality) Date record was first recorded"
-* recorder ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* recorder ^short = "(USCDI+ Quality) Who recorded the condition"
 * severity ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * severity ^short = "(USCDI+ Quality) Subjective severity of condition"
 
+RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreObservationLab
+* category ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* category ^short = "(USCDI+ Quality) Classification of type of observation"
+* category[us-core] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* category[us-core] ^short = "(USCDI+ Quality) Classification of type of observation"
+* code ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* code ^short = "(USCDI+ Quality) Laboratory Test Name"
+* effective[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* effective[x] ^short = "(USCDI+ Quality) Clinically relevant time/time-period for observation"
+* interpretation ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* interpretation ^short = "(USCDI+ Quality) High, low, normal, etc."
+* issued ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* issued ^short = "(USCDI+ Quality) Date/Time this version was made available"
+* referenceRange ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* referenceRange ^short = "(USCDI+ Quality) Result reference range"
+* specimen ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* specimen ^short = "(USCDI+ Quality) Specimen used for this observation"
+* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* status ^short = "(USCDI+ Quality) registered | preliminary | final | amended | corrected | cancelled | entered-in-error | unknown"
+* value[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* value[x] ^short = "(USCDI+ Quality) Result Value"
+
+RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreDiagnosticReportLab
+* category ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* category ^short = "(USCDI+ Quality) Service category"
+* category[LaboratorySlice] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* category[LaboratorySlice] ^short = "(USCDI+ Quality) Service category"
+* code ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* code ^short = "(USCDI+ Quality) US Core Laboratory Report Order Code"
+* effective[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* effective[x] ^short = "(USCDI+ Quality) Diagnostically relevant time (typically the time of specimen collection)"
+* issued ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* issued ^short = "(USCDI+ Quality) DateTime this version was made"
+* result ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* result ^short = "(USCDI+ Quality) Observations"
+* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* status ^short = "(USCDI+ Quality) registered | partial | preliminary | final +"
+
+RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreDeviceRequest
+* authoredOn ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* authoredOn ^short = "(USCDI+ Quality) When recorded"
+* code[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* code[x] ^short = "(USCDI+ Quality) Device requested"
+* code[x][codeCodeableConcept].extension[codeOptions] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* code[x][codeCodeableConcept].extension[codeOptions] ^short = "(USCDI+ Quality) Url of a value set of candidate devices"
+* intent ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* intent ^short = "(USCDI+ Quality) proposal | plan | directive | order | original-order | reflex-order | filler-order | instance-order | option"
+* modifierExtension[doNotPerform] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* modifierExtension[doNotPerform] ^short = "(USCDI+ Quality) Extensions that cannot be ignored"
+* reasonCode ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* reasonCode ^short = "(USCDI+ Quality) Coded Reason for request"
+* requester ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* requester ^short = "(USCDI+ Quality) Who/what is requesting diagnostics"
+* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* status ^short = "(USCDI+ Quality) draft | active | on-hold | revoked | completed | entered-in-error | unknown"
+
+RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreImmunization
+* location ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* location ^short = "(USCDI+ Quality) Where the vaccine was administered"
+* lotNumber ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* lotNumber ^short = "(USCDI+ Quality) Vaccine lot number"
+* occurrence[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* occurrence[x] ^short = "(USCDI+ Quality) Vaccine administration date"
+* primarySource ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* primarySource ^short = "(USCDI+ Quality) Indicates context the data was recorded in"
+* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* status ^short = "(USCDI+ Quality) completed | not-done | entered-in-error"
+* vaccineCode ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* vaccineCode ^short = "(USCDI+ Quality) Vaccine Product Type (bind to CVX)"
+
+RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreMedicationAdministration
+* dosage ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosage ^short = "(USCDI+ Quality) Details of how medication was taken"
+* dosage.dose ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosage.dose ^short = "(USCDI+ Quality) Amount of medication per dose"
+* dosage.route ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosage.route ^short = "(USCDI+ Quality) Path of substance into body"
+* effective[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* effective[x] ^short = "(USCDI+ Quality) Start and end time of administration"
+* medication[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* medication[x] ^short = "(USCDI+ Quality) What was administered"
+* medication[x].extension[codeOptions] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* medication[x].extension[codeOptions] ^short = "(USCDI+ Quality) Url of a value set of candidate medications"
+* performer.actor ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* performer.actor ^short = "(USCDI+ Quality) Who performed the medication administration"
+* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* status ^short = "(USCDI+ Quality) in-progress | not-done | on-hold | completed | entered-in-error | stopped | unknown"
+
+RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreMedicationDispense
+* daysSupply ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* daysSupply ^short = "(USCDI+ Quality) Amount of medication expressed as a timing amount"
+* dosageInstruction ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosageInstruction ^short = "(USCDI+ Quality) How the medication is to be used by the patient or administered by the caregiver"
+* dosageInstruction.doseAndRate ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosageInstruction.doseAndRate ^short = "(USCDI+ Quality) Amount of medication administered"
+* dosageInstruction.doseAndRate.dose[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosageInstruction.doseAndRate.dose[x] ^short = "(USCDI+ Quality) Amount of medication per dose"
+* dosageInstruction.route ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosageInstruction.route ^short = "(USCDI+ Quality) How drug should enter body"
+* dosageInstruction.text ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosageInstruction.text ^short = "(USCDI+ Quality) Free text dosage instructions e.g. SIG"
+* dosageInstruction.timing ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosageInstruction.timing ^short = "(USCDI+ Quality) When medication should be administered"
+* medication[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* medication[x] ^short = "(USCDI+ Quality) What medication was supplied"
+* quantity ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* quantity ^short = "(USCDI+ Quality) Amount dispensed"
+* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* status ^short = "(USCDI+ Quality) preparation | in-progress | cancelled | on-hold | completed | entered-in-error | stopped | declined | unknown"
+
+RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreMedicationRequest
+* authoredOn ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* authoredOn ^short = "(USCDI+ Quality) When request was initially authored"
+* dispenseRequest ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dispenseRequest ^short = "(USCDI+ Quality) Medication supply authorization"
+* dispenseRequest.expectedSupplyDuration ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dispenseRequest.expectedSupplyDuration ^short = "(USCDI+ Quality) Number of days supply per dispense"
+* dispenseRequest.numberOfRepeatsAllowed ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dispenseRequest.numberOfRepeatsAllowed ^short = "(USCDI+ Quality) Number of refills authorized"
+* dispenseRequest.quantity ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dispenseRequest.quantity ^short = "(USCDI+ Quality) Amount of medication to supply per dispense"
+* dispenseRequest.validityPeriod ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dispenseRequest.validityPeriod ^short = "(USCDI+ Quality) Time period supply is authorized for"
+* doNotPerform ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* doNotPerform ^short = "(USCDI+ Quality) True if the order is not to provide the medication"
+* dosageInstruction ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosageInstruction ^short = "(USCDI+ Quality) How medication should be taken"
+* dosageInstruction.asNeeded[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosageInstruction.asNeeded[x] ^short = "(USCDI+ Quality) Take \"as needed\" (for x)"
+* dosageInstruction.doseAndRate ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosageInstruction.doseAndRate ^short = "(USCDI+ Quality) Amount of medication administered"
+* dosageInstruction.doseAndRate.dose[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosageInstruction.doseAndRate.dose[x] ^short = "(USCDI+ Quality) Amount of medication per dose"
+* dosageInstruction.route ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosageInstruction.route ^short = "(USCDI+ Quality) How drug should enter body"
+* dosageInstruction.text ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosageInstruction.text ^short = "(USCDI+ Quality) Free text dosage instructions e.g. SIG"
+* dosageInstruction.timing ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosageInstruction.timing ^short = "(USCDI+ Quality) When medication should be administered"
+* dosageInstruction.timing.repeat ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosageInstruction.timing.repeat ^short = "(USCDI+ Quality) When the event is to occur"
+* dosageInstruction.timing.repeat.bounds[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosageInstruction.timing.repeat.bounds[x] ^short = "(USCDI+ Quality) Length/Range of lengths, or (Start and/or end) limits"
+* dosageInstruction.timing.repeat.frequency ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosageInstruction.timing.repeat.frequency ^short = "(USCDI+ Quality) Event occurs frequency times per period"
+* dosageInstruction.timing.repeat.frequencyMax ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosageInstruction.timing.repeat.frequencyMax ^short = "(USCDI+ Quality) Event occurs frequencyMax times per period"
+* dosageInstruction.timing.repeat.period ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosageInstruction.timing.repeat.period ^short = "(USCDI+ Quality) Event occurs frequency times per period"
+* dosageInstruction.timing.repeat.periodMax ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosageInstruction.timing.repeat.periodMax ^short = "(USCDI+ Quality) Upper limit of period (3-4 hours)"
+* dosageInstruction.timing.repeat.periodUnit ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* dosageInstruction.timing.repeat.periodUnit ^short = "(USCDI+ Quality) s | min | h | d | wk | mo | a - unit of time (UCUM)"
+* extension[medicationAdherence] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* extension[medicationAdherence] ^short = "(USCDI+ Quality) Reported adherence to prescribed medication instructions."
+* intent ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* intent ^short = "(USCDI+ Quality) proposal | plan | order | original-order | reflex-order | filler-order | instance-order | option"
+* medication[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* medication[x] ^short = "(USCDI+ Quality) Medication to be taken"
+* medication[x].extension[codeOptions] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* medication[x].extension[codeOptions] ^short = "(USCDI+ Quality) Url of a value set of candidate medications"
+* reasonCode ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* reasonCode ^short = "(USCDI+ Quality) Reason or indication for ordering or not ordering the medication"
+* reasonReference ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* reasonReference ^short = "(USCDI+ Quality) US Quality Core Condition or Observation that supports the prescription"
+* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* status ^short = "(USCDI+ Quality) active | on-hold | cancelled | completed | entered-in-error | stopped | draft | unknown"
+
+RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreProcedure
+* code ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* code ^short = "(USCDI+ Quality) What procedure"
+* partOf ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* partOf ^short = "(USCDI+ Quality) Part of referenced event"
+* performed[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* performed[x] ^short = "(USCDI+ Quality) When the procedure was performed"
+* reasonCode ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* reasonCode ^short = "(USCDI+ Quality) Coded reason procedure performed"
+* reasonReference ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* reasonReference ^short = "(USCDI+ Quality) The justification that the procedure was performed"
+* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* status ^short = "(USCDI+ Quality) preparation | in-progress | not-done | on-hold | stopped | completed | entered-in-error | unknown"
+* statusReason ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* statusReason ^short = "(USCDI+ Quality) Reason for current status"
+
+RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreServiceRequest
+* authoredOn ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* authoredOn ^short = "(USCDI+ Quality) Date request signed"
+* code ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* code ^short = "(USCDI+ Quality) What is being requested/ordered"
+* code.extension[codeOptions] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* code.extension[codeOptions] ^short = "(USCDI+ Quality) Url of a value set of candidate services"
+* doNotPerform ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* doNotPerform ^short = "(USCDI+ Quality) True if service/procedure should not be performed"
+* intent ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* intent ^short = "(USCDI+ Quality) proposal | plan | directive | order | original-order | reflex-order | filler-order | instance-order | option"
+* reasonCode ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* reasonCode ^short = "(USCDI+ Quality) Explanation/Justification for procedure or service"
+* reasonReference ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* reasonReference ^short = "(USCDI+ Quality) Explanation/Justification for service or service"
+* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* status ^short = "(USCDI+ Quality) draft | active | on-hold | revoked | completed | entered-in-error | unknown"
+
+RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreTask
+* basedOn ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* basedOn ^short = "(USCDI+ Quality) Request fulfilled by this task"
+* code ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* code ^short = "(USCDI+ Quality) Task Type"
+* executionPeriod ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* executionPeriod ^short = "(USCDI+ Quality) Start and end time of execution"
+* focus ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* focus ^short = "(USCDI+ Quality) What task is acting on"
+* for ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* for ^short = "(USCDI+ Quality) Beneficiary of the Task"
+* reasonCode ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* reasonCode ^short = "(USCDI+ Quality) Why task is needed"
+* requester ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* requester ^short = "(USCDI+ Quality) Who is asking for task to be done"
+* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* status ^short = "(USCDI+ Quality) draft | requested | received | accepted | rejected | ready | cancelled | in-progress | on-hold | failed | completed | entered-in-error"
+* statusReason ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* statusReason ^short = "(USCDI+ Quality) Reason for current status"
+
 RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreProcedureNotDone
+* asserter ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* asserter ^short = "(USCDI+ Quality) Person who asserts this procedure"
 * code ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * code ^short = "(USCDI+ Quality) What procedure"
 * code.extension[codeOptions] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
@@ -479,24 +651,6 @@ RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreServiceProhibited
 * status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * status ^short = "(USCDI+ Quality) draft | active | on-hold | completed"
 
-RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreDeviceRequest
-* authoredOn ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* authoredOn ^short = "(USCDI+ Quality) When recorded"
-* code[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* code[x] ^short = "(USCDI+ Quality) Device requested"
-* code[x][codeCodeableConcept].extension[codeOptions] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* code[x][codeCodeableConcept].extension[codeOptions] ^short = "(USCDI+ Quality) Url of a value set of candidate devices"
-* intent ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* intent ^short = "(USCDI+ Quality) proposal | plan | directive | order | original-order | reflex-order | filler-order | instance-order | option"
-* modifierExtension[doNotPerform] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* modifierExtension[doNotPerform] ^short = "(USCDI+ Quality) Extensions that cannot be ignored"
-* reasonCode ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* reasonCode ^short = "(USCDI+ Quality) Coded Reason for request"
-* requester ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* requester ^short = "(USCDI+ Quality) Who/what is requesting diagnostics"
-* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* status ^short = "(USCDI+ Quality) draft | active | on-hold | revoked | completed | entered-in-error | unknown"
-
 RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreTaskRejected
 * basedOn ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * basedOn ^short = "(USCDI+ Quality) Request fulfilled by this task"
@@ -519,22 +673,6 @@ RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreTaskRejected
 * statusReason ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * statusReason ^short = "(USCDI+ Quality) Reason for current status"
 
-RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreImmunization
-* location ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* location ^short = "(USCDI+ Quality) Where the vaccine was administered"
-* lotNumber ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* lotNumber ^short = "(USCDI+ Quality) Vaccine lot number"
-* occurrence[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* occurrence[x] ^short = "(USCDI+ Quality) Vaccine administration date"
-* performer.actor ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* performer.actor ^short = "(USCDI+ Quality) Individual or organization who was performing"
-* primarySource ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* primarySource ^short = "(USCDI+ Quality) Indicates context the data was recorded in"
-* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* status ^short = "(USCDI+ Quality) completed | not-done | entered-in-error"
-* vaccineCode ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* vaccineCode ^short = "(USCDI+ Quality) Vaccine Product Type (bind to CVX)"
-
 RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreImmunizationDone
 * location ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * location ^short = "(USCDI+ Quality) Where the vaccine was administered"
@@ -551,48 +689,6 @@ RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreImmunizationDone
 * vaccineCode ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * vaccineCode ^short = "(USCDI+ Quality) Vaccine Product Type (bind to CVX)"
 
-RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreObservationLab
-* category ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* category ^short = "(USCDI+ Quality) Classification of type of observation"
-* category[us-core] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* category[us-core] ^short = "(USCDI+ Quality) Classification of type of observation"
-* code ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* code ^short = "(USCDI+ Quality) Laboratory Test Name"
-* effective[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* effective[x] ^short = "(USCDI+ Quality) Clinically relevant time/time-period for observation"
-* interpretation ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* interpretation ^short = "(USCDI+ Quality) High, low, normal, etc."
-* issued ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* issued ^short = "(USCDI+ Quality) Date/Time this version was made available"
-* performer ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* performer ^short = "(USCDI+ Quality) Who is responsible for the observation"
-* referenceRange ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* referenceRange ^short = "(USCDI+ Quality) Result reference range"
-* specimen ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* specimen ^short = "(USCDI+ Quality) Specimen used for this observation"
-* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* status ^short = "(USCDI+ Quality) registered | preliminary | final | amended | corrected | cancelled | entered-in-error | unknown"
-* value[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* value[x] ^short = "(USCDI+ Quality) Result Value"
-
-RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreDiagnosticReportLab
-* category ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* category ^short = "(USCDI+ Quality) Service category"
-* category[LaboratorySlice] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* category[LaboratorySlice] ^short = "(USCDI+ Quality) Service category"
-* code ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* code ^short = "(USCDI+ Quality) US Core Laboratory Report Order Code"
-* effective[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* effective[x] ^short = "(USCDI+ Quality) Diagnostically relevant time (typically the time of specimen collection)"
-* issued ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* issued ^short = "(USCDI+ Quality) DateTime this version was made"
-* performer ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* performer ^short = "(USCDI+ Quality) Responsible Diagnostic Service"
-* result ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* result ^short = "(USCDI+ Quality) Observations"
-* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* status ^short = "(USCDI+ Quality) registered | partial | preliminary | final +"
-
 RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreDeviceRequested
 * authoredOn ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * authoredOn ^short = "(USCDI+ Quality) When recorded"
@@ -606,26 +702,6 @@ RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreDeviceRequested
 * modifierExtension[doNotPerform] ^short = "(USCDI+ Quality) Extension"
 * requester ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * requester ^short = "(USCDI+ Quality) Who/what is requesting diagnostics"
-* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* status ^short = "(USCDI+ Quality) draft | active | on-hold | revoked | completed | entered-in-error | unknown"
-
-RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreServiceRequest
-* authoredOn ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* authoredOn ^short = "(USCDI+ Quality) Date request signed"
-* code ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* code ^short = "(USCDI+ Quality) What is being requested/ordered"
-* code.extension[codeOptions] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* code.extension[codeOptions] ^short = "(USCDI+ Quality) Url of a value set of candidate services"
-* doNotPerform ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* doNotPerform ^short = "(USCDI+ Quality) True if service/procedure should not be performed"
-* intent ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* intent ^short = "(USCDI+ Quality) proposal | plan | directive | order | original-order | reflex-order | filler-order | instance-order | option"
-* reasonCode ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* reasonCode ^short = "(USCDI+ Quality) Explanation/Justification for procedure or service"
-* reasonReference ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* reasonReference ^short = "(USCDI+ Quality) Explanation/Justification for service or service"
-* requester ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* requester ^short = "(USCDI+ Quality) Who/what is requesting service"
 * status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * status ^short = "(USCDI+ Quality) draft | active | on-hold | revoked | completed | entered-in-error | unknown"
 
@@ -648,92 +724,6 @@ RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreServiceRequested
 * requester ^short = "(USCDI+ Quality) Who/what is requesting service"
 * status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * status ^short = "(USCDI+ Quality) draft | active | on-hold | completed"
-
-RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreMedicationDispense
-* daysSupply ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* daysSupply ^short = "(USCDI+ Quality) Amount of medication expressed as a timing amount"
-* dosageInstruction ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosageInstruction ^short = "(USCDI+ Quality) How the medication is to be used by the patient or administered by the caregiver"
-* dosageInstruction.doseAndRate ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosageInstruction.doseAndRate ^short = "(USCDI+ Quality) Amount of medication administered"
-* dosageInstruction.doseAndRate.dose[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosageInstruction.doseAndRate.dose[x] ^short = "(USCDI+ Quality) Amount of medication per dose"
-* dosageInstruction.route ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosageInstruction.route ^short = "(USCDI+ Quality) How drug should enter body"
-* dosageInstruction.text ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosageInstruction.text ^short = "(USCDI+ Quality) Free text dosage instructions e.g. SIG"
-* dosageInstruction.timing ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosageInstruction.timing ^short = "(USCDI+ Quality) When medication should be administered"
-* medication[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* medication[x] ^short = "(USCDI+ Quality) What medication was supplied"
-* performer.actor ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* performer.actor ^short = "(USCDI+ Quality) Individual who was performing"
-* quantity ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* quantity ^short = "(USCDI+ Quality) Amount dispensed"
-* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* status ^short = "(USCDI+ Quality) preparation | in-progress | cancelled | on-hold | completed | entered-in-error | stopped | declined | unknown"
-
-RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreMedicationRequest
-* authoredOn ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* authoredOn ^short = "(USCDI+ Quality) When request was initially authored"
-* dispenseRequest ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dispenseRequest ^short = "(USCDI+ Quality) Medication supply authorization"
-* dispenseRequest.expectedSupplyDuration ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dispenseRequest.expectedSupplyDuration ^short = "(USCDI+ Quality) Number of days supply per dispense"
-* dispenseRequest.numberOfRepeatsAllowed ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dispenseRequest.numberOfRepeatsAllowed ^short = "(USCDI+ Quality) Number of refills authorized"
-* dispenseRequest.quantity ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dispenseRequest.quantity ^short = "(USCDI+ Quality) Amount of medication to supply per dispense"
-* dispenseRequest.validityPeriod ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dispenseRequest.validityPeriod ^short = "(USCDI+ Quality) Time period supply is authorized for"
-* doNotPerform ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* doNotPerform ^short = "(USCDI+ Quality) True if the order is not to provide the medication"
-* dosageInstruction ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosageInstruction ^short = "(USCDI+ Quality) How medication should be taken"
-* dosageInstruction.asNeeded[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosageInstruction.asNeeded[x] ^short = "(USCDI+ Quality) Take \"as needed\" (for x)"
-* dosageInstruction.doseAndRate ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosageInstruction.doseAndRate ^short = "(USCDI+ Quality) Amount of medication administered"
-* dosageInstruction.doseAndRate.dose[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosageInstruction.doseAndRate.dose[x] ^short = "(USCDI+ Quality) Amount of medication per dose"
-* dosageInstruction.route ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosageInstruction.route ^short = "(USCDI+ Quality) How drug should enter body"
-* dosageInstruction.text ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosageInstruction.text ^short = "(USCDI+ Quality) Free text dosage instructions e.g. SIG"
-* dosageInstruction.timing ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosageInstruction.timing ^short = "(USCDI+ Quality) When medication should be administered"
-* dosageInstruction.timing.repeat ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosageInstruction.timing.repeat ^short = "(USCDI+ Quality) When the event is to occur"
-* dosageInstruction.timing.repeat.bounds[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosageInstruction.timing.repeat.bounds[x] ^short = "(USCDI+ Quality) Length/Range of lengths, or (Start and/or end) limits"
-* dosageInstruction.timing.repeat.frequency ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosageInstruction.timing.repeat.frequency ^short = "(USCDI+ Quality) Event occurs frequency times per period"
-* dosageInstruction.timing.repeat.frequencyMax ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosageInstruction.timing.repeat.frequencyMax ^short = "(USCDI+ Quality) Event occurs frequencyMax times per period"
-* dosageInstruction.timing.repeat.period ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosageInstruction.timing.repeat.period ^short = "(USCDI+ Quality) Event occurs frequency times per period"
-* dosageInstruction.timing.repeat.periodMax ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosageInstruction.timing.repeat.periodMax ^short = "(USCDI+ Quality) Upper limit of period (3-4 hours)"
-* dosageInstruction.timing.repeat.periodUnit ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosageInstruction.timing.repeat.periodUnit ^short = "(USCDI+ Quality) s | min | h | d | wk | mo | a - unit of time (UCUM)"
-* extension[medicationAdherence] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* extension[medicationAdherence] ^short = "(USCDI+ Quality) Reported adherence to prescribed medication instructions."
-* intent ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* intent ^short = "(USCDI+ Quality) proposal | plan | order | original-order | reflex-order | filler-order | instance-order | option"
-* medication[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* medication[x] ^short = "(USCDI+ Quality) Medication to be taken"
-* medication[x].extension[codeOptions] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* medication[x].extension[codeOptions] ^short = "(USCDI+ Quality) Url of a value set of candidate medications"
-* reasonCode ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* reasonCode ^short = "(USCDI+ Quality) Reason or indication for ordering or not ordering the medication"
-* reasonReference ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* reasonReference ^short = "(USCDI+ Quality) US Quality Core Condition or Observation that supports the prescription"
-* reported[x][reportedReference] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* reported[x][reportedReference] ^short = "(USCDI+ Quality) Reported rather than primary record"
-* requester ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* requester ^short = "(USCDI+ Quality) Who/What requested the Request"
-* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* status ^short = "(USCDI+ Quality) active | on-hold | cancelled | completed | entered-in-error | stopped | draft | unknown"
 
 RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreMedicationDispenseDone
 * daysSupply ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
@@ -820,24 +810,6 @@ RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreMedicationRequested
 * requester ^short = "(USCDI+ Quality) Who/What requested the Request"
 * status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * status ^short = "(USCDI+ Quality) active | on-hold | cancelled | completed | stopped | draft"
-
-RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreMedicationAdministration
-* dosage ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosage ^short = "(USCDI+ Quality) Details of how medication was taken"
-* dosage.dose ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosage.dose ^short = "(USCDI+ Quality) Amount of medication per dose"
-* dosage.route ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* dosage.route ^short = "(USCDI+ Quality) Path of substance into body"
-* effective[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* effective[x] ^short = "(USCDI+ Quality) Start and end time of administration"
-* medication[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* medication[x] ^short = "(USCDI+ Quality) What was administered"
-* medication[x].extension[codeOptions] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* medication[x].extension[codeOptions] ^short = "(USCDI+ Quality) Url of a value set of candidate medications"
-* performer.actor ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* performer.actor ^short = "(USCDI+ Quality) Who performed the medication administration"
-* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* status ^short = "(USCDI+ Quality) in-progress | not-done | on-hold | completed | entered-in-error | stopped | unknown"
 
 RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreMedicationAdministrationDone
 * dosage ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
@@ -961,25 +933,9 @@ RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCorePatient
 * telecom.value ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * telecom.value ^short = "(USCDI+ Quality) The actual contact point details"
 
-RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreProcedure
-* code ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* code ^short = "(USCDI+ Quality) What procedure"
-* partOf ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* partOf ^short = "(USCDI+ Quality) Part of referenced event"
-* performed[x] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* performed[x] ^short = "(USCDI+ Quality) When the procedure was performed"
-* performer.actor ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* performer.actor ^short = "(USCDI+ Quality) 𝗔𝗗𝗗𝗜𝗧𝗜𝗢𝗡𝗔𝗟 𝗨𝗦𝗖𝗗𝗜: The reference to the practitioner"
-* reasonCode ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* reasonCode ^short = "(USCDI+ Quality) Coded reason procedure performed"
-* reasonReference ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* reasonReference ^short = "(USCDI+ Quality) The justification that the procedure was performed"
-* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* status ^short = "(USCDI+ Quality) preparation | in-progress | not-done | on-hold | stopped | completed | entered-in-error | unknown"
-* statusReason ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* statusReason ^short = "(USCDI+ Quality) Reason for current status"
-
 RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreProcedureDone
+* asserter ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* asserter ^short = "(USCDI+ Quality) Person who asserts this procedure"
 * code ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * code ^short = "(USCDI+ Quality) What procedure"
 * partOf ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
@@ -994,26 +950,6 @@ RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreProcedureDone
 * reasonReference ^short = "(USCDI+ Quality) The justification that the procedure was performed"
 * status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * status ^short = "(USCDI+ Quality) preparation | in-progress | on-hold | stopped | completed"
-* statusReason ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* statusReason ^short = "(USCDI+ Quality) Reason for current status"
-
-RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreTask
-* basedOn ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* basedOn ^short = "(USCDI+ Quality) Request fulfilled by this task"
-* code ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* code ^short = "(USCDI+ Quality) Task Type"
-* executionPeriod ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* executionPeriod ^short = "(USCDI+ Quality) Start and end time of execution"
-* focus ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* focus ^short = "(USCDI+ Quality) What task is acting on"
-* for ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* for ^short = "(USCDI+ Quality) Beneficiary of the Task"
-* reasonCode ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* reasonCode ^short = "(USCDI+ Quality) Why task is needed"
-* requester ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* requester ^short = "(USCDI+ Quality) Who is asking for task to be done"
-* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
-* status ^short = "(USCDI+ Quality) draft | requested | received | accepted | rejected | ready | cancelled | in-progress | on-hold | failed | completed | entered-in-error"
 * statusReason ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * statusReason ^short = "(USCDI+ Quality) Reason for current status"
 
@@ -1036,3 +972,43 @@ RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreTaskDone
 * status ^short = "(USCDI+ Quality) draft | requested | received | accepted | ready | in-progress | on-hold | completed"
 * statusReason ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
 * statusReason ^short = "(USCDI+ Quality) Reason for current status"
+
+RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreCommunication
+* category ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* category ^short = "(USCDI+ Quality) Message category"
+* sent ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* sent ^short = "(USCDI+ Quality) When sent"
+* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* status ^short = "(USCDI+ Quality) preparation | in-progress | not-done | on-hold | stopped | completed | entered-in-error | unknown"
+* subject ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* subject ^short = "(USCDI+ Quality) Focus of message"
+* topic ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* topic ^short = "(USCDI+ Quality) Description of the purpose/content"
+* topic.extension[codeOptions] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* topic.extension[codeOptions] ^short = "(USCDI+ Quality) Url of a value set of candidate topics"
+
+RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreCommunicationDone
+* category ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* category ^short = "(USCDI+ Quality) Message category"
+* sent ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* sent ^short = "(USCDI+ Quality) When sent"
+* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* status ^short = "(USCDI+ Quality) preparation | in-progress | on-hold | stopped | completed"
+* subject ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* subject ^short = "(USCDI+ Quality) Focus of message"
+* topic ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* topic ^short = "(USCDI+ Quality) Description of the purpose/content"
+* topic.extension[codeOptions] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* topic.extension[codeOptions] ^short = "(USCDI+ Quality) Url of a value set of candidate topics"
+
+RuleSet: GeneratedUSCDIQualityFlagsForUSQualityCoreCommunicationNotDone
+* extension[event-recorded] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* extension[event-recorded] ^short = "(USCDI+ Quality) Captures the recorded date of the communication"
+* status ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* status ^short = "(USCDI+ Quality) not-done"
+* statusReason ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* statusReason ^short = "(USCDI+ Quality) Reason for current status"
+* subject ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* subject ^short = "(USCDI+ Quality) Focus of message"
+* topic.extension[codeOptions] ^extension[http://hl7.org/fhir/us/quality-core/StructureDefinition/us-quality-core-uscdi-quality-extension].valueBoolean = true
+* topic.extension[codeOptions] ^short = "(USCDI+ Quality) Url of a value set of candidate topics"
